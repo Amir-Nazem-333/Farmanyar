@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سامانه مدیریت هوشمند فرمانداری</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===================== DESIGN TOKENS ===================== */
+:root{
+  --radius-sm:10px; --radius-md:16px; --radius-lg:22px; --radius-xl:28px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+:root[data-theme="light"]{
+  --bg:#eef1f6;
+  --bg-grad: radial-gradient(1200px 600px at 100% -10%, #dfe9f7 0%, transparent 60%), radial-gradient(900px 500px at -10% 110%, #e7f1ea 0%, transparent 55%), #eef1f6;
+  --surface: rgba(255,255,255,.66);
+  --surface-solid:#ffffff;
+  --surface-2: rgba(255,255,255,.9);
+  --border: rgba(15,23,42,.09);
+  --border-strong: rgba(15,23,42,.16);
+  --text:#0f1b2a;
+  --text-dim:#5b6b7f;
+  --text-faint:#8a96a6;
+  --primary:#0f5c73;
+  --primary-2:#12849f;
+  --accent:#a97e1f;
+  --accent-2:#c99a3a;
+  --success:#187a4c;
+  --danger:#b33327;
+  --warning:#b26a08;
+  --info:#265c9e;
+  --shadow-sm: 0 2px 10px rgba(15,30,45,.06);
+  --shadow-md: 0 10px 30px rgba(15,30,45,.09);
+  --shadow-lg: 0 24px 60px rgba(15,30,45,.14);
+  --sidebar-bg: linear-gradient(180deg,#0f2a38,#0c2230 60%,#0a1c28);
+  --sidebar-text: #cfe3ea;
+  --scrollbar:#c7d2de;
+}
+:root[data-theme="dark"]{
+  --bg:#0a121c;
+  --bg-grad: radial-gradient(1100px 600px at 100% -10%, #123044 0%, transparent 55%), radial-gradient(900px 500px at -10% 110%, #10241d 0%, transparent 55%), #0a121c;
+  --surface: rgba(255,255,255,.045);
+  --surface-solid:#101c29;
+  --surface-2: rgba(255,255,255,.07);
+  --border: rgba(255,255,255,.09);
+  --border-strong: rgba(255,255,255,.16);
+  --text:#e9eff6;
+  --text-dim:#9fb0c2;
+  --text-faint:#6c7f93;
+  --primary:#2f96b3;
+  --primary-2:#49b3cf;
+  --accent:#d9b556;
+  --accent-2:#e8c877;
+  --success:#33a874;
+  --danger:#e2685a;
+  --warning:#e0a53d;
+  --info:#5a97d8;
+  --shadow-sm: 0 2px 10px rgba(0,0,0,.25);
+  --shadow-md: 0 12px 34px rgba(0,0,0,.35);
+  --shadow-lg: 0 26px 64px rgba(0,0,0,.5);
+  --sidebar-bg: linear-gradient(180deg,#0b1b26,#081319 60%,#060e13);
+  --sidebar-text: #b9cbd6;
+  --scrollbar:#233241;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  background:var(--bg-grad);
+  color:var(--text);
+  min-height:100vh;
+  transition:background .35s var(--ease), color .35s var(--ease);
+  -webkit-font-smoothing:antialiased;
+}
+::-webkit-scrollbar{width:9px; height:9px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--scrollbar); border-radius:20px;}
+:focus-visible{outline:2px solid var(--primary-2); outline-offset:2px; border-radius:6px;}
+button{font-family:inherit; cursor:pointer;}
+input,select,textarea{font-family:inherit;}
+a{color:inherit;}
+
+/* ===================== APP SHELL ===================== */
+.app{display:flex; min-height:100vh;}
+
+/* ---- Sidebar ---- */
+.sidebar{
+  width:272px; flex:none; background:var(--sidebar-bg); color:var(--sidebar-text);
+  position:sticky; top:0; height:100vh; overflow-y:auto; z-index:40;
+  display:flex; flex-direction:column; padding:22px 16px; gap:6px;
+  border-left:1px solid rgba(255,255,255,.05);
+  transition:transform .35s var(--ease);
+}
+.brand{display:flex; align-items:center; gap:12px; padding:6px 10px 22px; border-bottom:1px solid rgba(255,255,255,.08); margin-bottom:14px;}
+.brand-mark{
+  width:44px; height:44px; border-radius:14px; flex:none;
+  background:linear-gradient(135deg, var(--accent-2), var(--accent) 60%, #8a6612);
+  display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(0,0,0,.35);
+}
+.brand-mark svg{width:24px; height:24px; stroke:#1a1204;}
+.brand-text b{display:block; font-size:15px; font-weight:800; color:#fff; letter-spacing:.2px;}
+.brand-text span{display:block; font-size:11.5px; color:#8fa7b4; margin-top:2px;}
+
+.nav-group-label{font-size:11px; color:#6f8794; font-weight:700; padding:14px 12px 6px; letter-spacing:.5px;}
+.nav-item{
+  display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:12px; cursor:pointer;
+  font-size:13.6px; font-weight:500; color:var(--sidebar-text); position:relative; transition:.2s var(--ease);
+  border:1px solid transparent;
+}
+.nav-item svg{width:18px; height:18px; flex:none; opacity:.85;}
+.nav-item:hover{background:rgba(255,255,255,.06); color:#fff;}
+.nav-item.active{
+  background:linear-gradient(90deg, rgba(217,181,86,.16), rgba(217,181,86,.03));
+  border-color:rgba(217,181,86,.3); color:#fff;
+}
+.nav-item.active svg{opacity:1; stroke:var(--accent-2);}
+.nav-item .nav-badge{
+  margin-inline-start:auto; background:var(--danger); color:#fff; font-size:10.5px; font-weight:700;
+  padding:1px 7px; border-radius:20px; min-width:18px; text-align:center;
+}
+.sidebar-foot{margin-top:auto; padding:14px 10px 4px; border-top:1px solid rgba(255,255,255,.08); font-size:11px; color:#5f7683; display:flex; justify-content:space-between;}
+
+/* ---- Main column ---- */
+.main{flex:1; min-width:0; display:flex; flex-direction:column;}
+.topbar{
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:14px;
+  padding:14px 26px; background:var(--surface); backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--border);
+}
+.hamburger{display:none; width:38px; height:38px; border-radius:10px; border:1px solid var(--border); background:var(--surface-solid); align-items:center; justify-content:center;}
+.hamburger svg{width:18px; height:18px;}
+.breadcrumb{font-size:13px; color:var(--text-dim); display:flex; align-items:center; gap:8px;}
+.breadcrumb b{color:var(--text); font-size:16px; font-weight:800;}
+.search-box{
+  flex:1; max-width:420px; display:flex; align-items:center; gap:8px; background:var(--surface-solid);
+  border:1px solid var(--border); border-radius:12px; padding:9px 14px; color:var(--text-dim);
+  margin-inline-start:8px;
+}
+.search-box svg{width:16px; height:16px; flex:none;}
+.search-box input{border:none; background:transparent; outline:none; color:var(--text); width:100%; font-size:13.5px;}
+.top-actions{display:flex; align-items:center; gap:10px; margin-inline-start:auto;}
+.icon-btn{
+  position:relative; width:40px; height:40px; border-radius:12px; border:1px solid var(--border);
+  background:var(--surface-solid); display:flex; align-items:center; justify-content:center; transition:.2s;
+}
+.icon-btn:hover{border-color:var(--border-strong); transform:translateY(-1px); box-shadow:var(--shadow-sm);}
+.icon-btn svg{width:18px; height:18px; stroke:var(--text-dim);}
+.dot-badge{position:absolute; top:6px; left:6px; width:8px; height:8px; border-radius:50%; background:var(--danger); border:2px solid var(--surface-solid);}
+.profile-chip{display:flex; align-items:center; gap:10px; padding:6px 12px 6px 6px; border:1px solid var(--border); border-radius:14px; background:var(--surface-solid);}
+.avatar{width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,var(--primary-2),var(--primary)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:12.5px;}
+.profile-chip .pname{font-size:12.5px; font-weight:700;}
+.profile-chip .prole{font-size:10.5px; color:var(--text-dim);}
+
+.content{padding:24px 26px 60px; max-width:1500px; width:100%; margin:0 auto;}
+.page{display:none; animation:fadeUp .4s var(--ease);}
+.page.active{display:block;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+.page-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:20px; flex-wrap:wrap;}
+.page-head h1{font-size:22px; font-weight:800;}
+.page-head p{font-size:13px; color:var(--text-dim); margin-top:4px;}
+.head-actions{display:flex; gap:10px; flex-wrap:wrap;}
+
+/* ===================== COMPONENTS ===================== */
+.btn{
+  display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:12px; font-size:13px;
+  font-weight:700; border:1px solid var(--border); background:var(--surface-solid); color:var(--text);
+  transition:.2s var(--ease);
+}
+.btn svg{width:15px; height:15px;}
+.btn:hover{transform:translateY(-1px); box-shadow:var(--shadow-sm);}
+.btn.primary{background:linear-gradient(135deg,var(--primary-2),var(--primary)); color:#fff; border-color:transparent;}
+.btn.gold{background:linear-gradient(135deg,var(--accent-2),var(--accent)); color:#221a04; border-color:transparent;}
+.btn.ghost{background:transparent;}
+.btn.danger{background:transparent; color:var(--danger); border-color:rgba(200,60,50,.35);}
+.btn.sm{padding:7px 11px; font-size:12px; border-radius:9px;}
+.btn:disabled{opacity:.5; cursor:not-allowed; transform:none;}
+
+.grid{display:grid; gap:16px;}
+.grid.cols-4{grid-template-columns:repeat(4,1fr);}
+.grid.cols-3{grid-template-columns:repeat(3,1fr);}
+.grid.cols-2{grid-template-columns:repeat(2,1fr);}
+@media (max-width:1200px){.grid.cols-4{grid-template-columns:repeat(2,1fr);} .grid.cols-3{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:720px){.grid.cols-4,.grid.cols-3,.grid.cols-2{grid-template-columns:1fr;}}
+
+.card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+  backdrop-filter:blur(16px) saturate(140%); box-shadow:var(--shadow-sm); padding:18px;
+  transition:.25s var(--ease);
+}
+.card.hover:hover{box-shadow:var(--shadow-md); transform:translateY(-2px); border-color:var(--border-strong);}
+.card.pad-lg{padding:22px;}
+
+.stat-card{display:flex; flex-direction:column; gap:10px; position:relative; overflow:hidden;}
+.stat-top{display:flex; align-items:center; justify-content:space-between;}
+.stat-icon{width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center;}
+.stat-icon svg{width:19px; height:19px;}
+.stat-value{font-size:26px; font-weight:800; letter-spacing:.3px;}
+.stat-label{font-size:12.5px; color:var(--text-dim); font-weight:600;}
+.stat-trend{font-size:11.5px; font-weight:700; display:flex; align-items:center; gap:4px;}
+.trend-up{color:var(--success);} .trend-down{color:var(--danger);}
+
+.section-title{font-size:14.5px; font-weight:800; margin-bottom:2px;}
+.section-sub{font-size:12px; color:var(--text-dim); margin-bottom:14px;}
+
+.badge{display:inline-flex; align-items:center; gap:5px; padding:4px 10px; font-size:11px; font-weight:700; border-radius:20px; white-space:nowrap;}
+.badge.success{background:rgba(24,122,76,.13); color:var(--success);}
+.badge.danger{background:rgba(179,51,39,.13); color:var(--danger);}
+.badge.warning{background:rgba(178,106,8,.14); color:var(--warning);}
+.badge.info{background:rgba(38,92,158,.13); color:var(--info);}
+.badge.neutral{background:var(--surface-2); color:var(--text-dim);}
+.badge::before{content:''; width:6px; height:6px; border-radius:50%; background:currentColor;}
+
+.pill{padding:6px 12px; font-size:11.5px; font-weight:700; border-radius:20px; border:1px solid var(--border); background:var(--surface-solid); color:var(--text-dim); cursor:pointer;}
+.pill.active{background:var(--text); color:var(--bg); border-color:var(--text);}
+
+/* table */
+.table-wrap{overflow-x:auto; border-radius:var(--radius-md); border:1px solid var(--border);}
+table{width:100%; border-collapse:collapse; font-size:13px; min-width:640px;}
+thead th{text-align:right; padding:12px 14px; background:var(--surface-2); color:var(--text-dim); font-weight:700; font-size:11.5px; white-space:nowrap; position:sticky; top:0;}
+tbody td{padding:12px 14px; border-top:1px solid var(--border); vertical-align:middle;}
+tbody tr{transition:.15s;}
+tbody tr:hover{background:var(--surface-2);}
+td.actions{display:flex; gap:6px; justify-content:flex-end;}
+.row-icon-btn{width:30px; height:30px; border-radius:8px; border:1px solid var(--border); background:var(--surface-solid); display:flex; align-items:center; justify-content:center;}
+.row-icon-btn svg{width:14px; height:14px;}
+.row-icon-btn:hover{border-color:var(--border-strong);}
+.empty-state{padding:50px 20px; text-align:center; color:var(--text-dim);}
+.empty-state svg{width:46px; height:46px; margin-bottom:12px; opacity:.5;}
+.empty-state b{display:block; color:var(--text); font-size:14.5px; margin-bottom:4px;}
+
+/* progress */
+.progress-track{height:7px; border-radius:20px; background:var(--surface-2); overflow:hidden; width:100%;}
+.progress-fill{height:100%; border-radius:20px; background:linear-gradient(90deg,var(--primary-2),var(--accent-2)); transition:width .5s var(--ease);}
+
+/* modal */
+.overlay{position:fixed; inset:0; background:rgba(6,12,18,.55); backdrop-filter:blur(4px); z-index:100; display:none; align-items:center; justify-content:center; padding:20px;}
+.overlay.open{display:flex; animation:fadeIn .2s;}
+@keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+.modal{
+  width:100%; max-width:560px; max-height:88vh; overflow-y:auto; background:var(--surface-solid);
+  border:1px solid var(--border-strong); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg);
+  animation:pop .25s var(--ease);
+}
+@keyframes pop{from{opacity:0; transform:scale(.96) translateY(8px);} to{opacity:1; transform:scale(1) translateY(0);}}
+.modal-head{display:flex; align-items:center; justify-content:space-between; padding:18px 20px; border-bottom:1px solid var(--border);}
+.modal-head h3{font-size:15.5px; font-weight:800;}
+.modal-close{width:32px; height:32px; border-radius:9px; border:1px solid var(--border); background:transparent; display:flex; align-items:center; justify-content:center;}
+.modal-close svg{width:15px; height:15px;}
+.modal-body{padding:20px; display:flex; flex-direction:column; gap:14px;}
+.modal-foot{display:flex; justify-content:flex-end; gap:10px; padding:16px 20px; border-top:1px solid var(--border);}
+.field{display:flex; flex-direction:column; gap:6px;}
+.field label{font-size:12px; font-weight:700; color:var(--text-dim);}
+.field input,.field select,.field textarea{
+  padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:13px; outline:none; transition:.15s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary-2); box-shadow:0 0 0 3px rgba(47,150,179,.15);}
+.field textarea{resize:vertical; min-height:70px;}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+@media (max-width:520px){.field-row{grid-template-columns:1fr;}}
+
+/* toast */
+.toast-stack{position:fixed; bottom:22px; left:22px; z-index:200; display:flex; flex-direction:column; gap:10px;}
+.toast{
+  display:flex; align-items:center; gap:10px; background:var(--surface-solid); border:1px solid var(--border-strong);
+  padding:13px 16px; border-radius:13px; box-shadow:var(--shadow-lg); font-size:12.8px; font-weight:600; min-width:280px;
+  animation:toastIn .3s var(--ease);
+}
+@keyframes toastIn{from{opacity:0; transform:translateY(10px) scale(.97);} to{opacity:1; transform:translateY(0) scale(1);}}
+.toast .t-ic{width:30px; height:30px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex:none;}
+.toast .t-ic svg{width:15px; height:15px;}
+.toast button{margin-inline-start:auto; font-size:11.5px; font-weight:800; color:var(--primary-2); background:none; border:none;}
+
+/* dropdown notif */
+.dropdown{position:absolute; top:52px; left:0; width:340px; max-height:420px; overflow-y:auto; background:var(--surface-solid); border:1px solid var(--border-strong); border-radius:16px; box-shadow:var(--shadow-lg); z-index:60; display:none;}
+.dropdown.open{display:block; animation:pop .18s var(--ease);}
+.dropdown-head{padding:14px 16px; border-bottom:1px solid var(--border); font-weight:800; font-size:13px; display:flex; justify-content:space-between; align-items:center;}
+.notif-item{display:flex; gap:10px; padding:12px 16px; border-bottom:1px solid var(--border); font-size:12.3px;}
+.notif-item:last-child{border-bottom:none;}
+.notif-ic{width:30px; height:30px; border-radius:9px; flex:none; display:flex; align-items:center; justify-content:center;}
+.notif-ic svg{width:14px; height:14px;}
+.notif-item .n-title{font-weight:700; margin-bottom:2px;}
+.notif-item .n-time{color:var(--text-faint); font-size:10.5px; margin-top:3px;}
+
+/* kanban */
+.kanban{display:flex; gap:14px; overflow-x:auto; padding-bottom:10px;}
+.kanban-col{flex:none; width:250px; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:12px;}
+.kanban-col h4{font-size:12.5px; font-weight:800; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; color:var(--text-dim);}
+.kanban-card{background:var(--surface-solid); border:1px solid var(--border); border-radius:12px; padding:11px; margin-bottom:9px; font-size:12px; box-shadow:var(--shadow-sm); cursor:pointer;}
+.kanban-card b{display:block; font-size:12.5px; margin-bottom:6px;}
+.kanban-card .meta{display:flex; justify-content:space-between; align-items:center; margin-top:8px;}
+
+/* calendar */
+.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:6px;}
+.cal-dow{text-align:center; font-size:11px; color:var(--text-dim); font-weight:700; padding-bottom:4px;}
+.cal-cell{min-height:78px; border:1px solid var(--border); border-radius:11px; padding:6px; font-size:11px; background:var(--surface-solid); cursor:pointer; transition:.15s;}
+.cal-cell:hover{border-color:var(--primary-2);}
+.cal-cell.today{border-color:var(--accent); box-shadow:0 0 0 2px rgba(217,181,86,.25) inset;}
+.cal-cell.muted{opacity:.35;}
+.cal-daynum{font-weight:800; margin-bottom:4px;}
+.cal-evt{background:var(--primary); color:#fff; border-radius:6px; padding:1px 5px; margin-bottom:2px; font-size:9.6px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;}
+
+/* chat AI */
+.chat-box{display:flex; flex-direction:column; height:520px;}
+.chat-msgs{flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:12px; padding:6px 4px;}
+.msg{max-width:78%; padding:11px 14px; border-radius:16px; font-size:12.8px; line-height:1.9;}
+.msg.bot{background:var(--surface-2); align-self:flex-start; border-bottom-right-radius:4px;}
+.msg.user{background:linear-gradient(135deg,var(--primary-2),var(--primary)); color:#fff; align-self:flex-end; border-bottom-left-radius:4px;}
+.chat-input{display:flex; gap:8px; margin-top:12px;}
+.chat-input input{flex:1; padding:12px 14px; border-radius:13px; border:1px solid var(--border); background:var(--bg); color:var(--text); outline:none;}
+.chip-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+
+/* misc */
+.divider{height:1px; background:var(--border); margin:16px 0;}
+.flex-between{display:flex; align-items:center; justify-content:space-between;}
+.text-dim{color:var(--text-dim);}
+.mt8{margin-top:8px;} .mt14{margin-top:14px;} .mt20{margin-top:20px;}
+.tag{font-size:10.5px; padding:3px 9px; border-radius:8px; background:var(--surface-2); color:var(--text-dim); font-weight:700;}
+.list-clean{display:flex; flex-direction:column; gap:10px;}
+.list-row{display:flex; align-items:center; gap:12px; padding:10px; border-radius:12px; transition:.15s;}
+.list-row:hover{background:var(--surface-2);}
+.list-ic{width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex:none;}
+.list-ic svg{width:16px; height:16px;}
+.switch{position:relative; width:44px; height:25px; border-radius:20px; background:var(--surface-2); border:1px solid var(--border); cursor:pointer; flex:none;}
+.switch i{position:absolute; top:2px; right:2px; width:19px; height:19px; border-radius:50%; background:var(--text-dim); transition:.25s var(--ease);}
+.switch.on{background:var(--primary);}
+.switch.on i{right:23px; background:#fff;}
+.form-hint{font-size:11px; color:var(--text-faint);}
+
+@media(max-width:980px){
+  .sidebar{position:fixed; right:0; transform:translateX(100%); box-shadow:var(--shadow-lg);}
+  .sidebar.open{transform:translateX(0);}
+  .hamburger{display:flex;}
+  .search-box{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1m-6 4h1m4 0h1m-6 4h1m4 0h1"/></svg></div>
+      <div class="brand-text"><b>سامانه فرمانداری</b><span>پلتفرم مدیریت هوشمند شهر</span></div>
+    </div>
+    <div id="navHost"></div>
+    <div class="sidebar-foot"><span>نسخه 1.0</span><span id="clockMini">--:--</span></div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <div class="main">
+    <header class="topbar">
+      <button class="hamburger" id="btnHamburger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="breadcrumb"><b id="pageTitle">داشبورد فرمانداری</b></div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+        <input id="globalSearch" placeholder="جستجو در ماژول فعال...">
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnTheme" title="حالت روز/شب">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v1M12 20v1M4.2 4.2l.7.7M19 19l.7.7M3 12h1M20 12h1M4.2 19.8l.7-.7M19 5l.7-.7"/><circle cx="12" cy="12" r="4.3"/></svg>
+        </button>
+        <div style="position:relative;">
+          <button class="icon-btn" id="btnBell" title="اعلان‌ها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M9.5 20a2.5 2.5 0 0 0 5 0"/></svg><span class="dot-badge" id="bellDot" style="display:none;"></span></button>
+          <div class="dropdown" id="notifDropdown">
+            <div class="dropdown-head"><span>اعلان‌ها</span><span class="tag" id="notifCount">0</span></div>
+            <div id="notifList"></div>
+          </div>
+        </div>
+        <div class="profile-chip">
+          <div class="avatar">فر</div>
+          <div><div class="pname">دفتر فرماندار</div><div class="prole">مدیر ارشد سامانه</div></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content" id="contentHost"></main>
+  </div>
+</div>
+
+<div class="overlay" id="modalOverlay">
+  <div class="modal" id="modalBox"></div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<input type="file" id="importFileInput" accept="application/json" style="display:none">
+
+<script>
+'use strict';
+/* =====================================================================
+   GOVERNORATE MANAGEMENT SYSTEM — CORE ENGINE
+   ---------------------------------------------------------------------
+   /src
+     /icons        -> ICONS dictionary (inline SVG path data)
+     /state        -> DB (localStorage-backed data store)
+     /modules      -> MODULES config (drives generic CRUD tables/forms)
+     /render       -> renderers per page (dashboard, calendar, generic, ai, settings)
+     /components   -> modal(), toast(), table(), badges()
+   ===================================================================== */
+
+/* ---------------------- ICONS ---------------------- */
+const ICONS = {
+  dashboard:'<path d="M3 13h8V3H3v10zM13 21h8V11h-8v10zM13 3v6h8V3h-8zM3 21h8v-6H3v6z"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+  users:'<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="8" r="2.6"/><path d="M15.5 14.2c2.7.4 4.5 2.5 4.5 5.8"/>',
+  check:'<rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M8 12l2.5 2.5L16 9"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',
+  briefcase:'<rect x="3" y="7.5" width="18" height="12.5" rx="2.2"/><path d="M8 7.5V6a2.5 2.5 0 0 1 2.5-2.5h3A2.5 2.5 0 0 1 16 6v1.5M3 13h18"/>',
+  pin:'<path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.6"/>',
+  chat:'<path d="M21 12a8 8 0 1 1-3.6-6.7"/><path d="M21 4l-8 8"/><circle cx="21" cy="4" r="1.4" fill="currentColor"/>',
+  chatround:'<path d="M4 12a8 8 0 1 1 3.3 6.5L4 20l1.4-3.6A7.96 7.96 0 0 1 4 12z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  trend:'<path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/>',
+  alert:'<path d="M10.6 3.5a1.6 1.6 0 0 1 2.8 0l8.4 14.6a1.6 1.6 0 0 1-1.4 2.4H3.6a1.6 1.6 0 0 1-1.4-2.4z"/><path d="M12 9.5v4.2M12 17h.01"/>',
+  bar:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M9.5 20a2.5 2.5 0 0 0 5 0"/>',
+  settings:'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.6a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1h-.2a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 8a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.6v-.2a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.6 1h.2a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.6 1z"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  trash:'<path d="M4 7h16M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2m-8 0 1 13a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2l1-13"/>',
+  x:'<path d="M18 6L6 18M6 6l12 12"/>',
+  download:'<path d="M12 3v13m0 0-4-4m4 4 4-4"/><path d="M4 19h16"/>',
+  upload:'<path d="M12 21V8m0 0-4 4m4-4 4 4"/><path d="M4 19h16"/>',
+  chart:'<path d="M4 4v16h16"/><path d="M8 15l3-4 3 3 4-6"/>',
+  gauge:'<path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l3.5-4.5"/><circle cx="12" cy="15" r="1.2"/>',
+  invest:'<path d="M3 17l5-5 4 4 8-9"/><circle cx="7" cy="7" r="1"/><path d="M3 3v18h18"/>',
+  target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>',
+  refresh:'<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>',
+  ticket:'<path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.2a1.7 1.7 0 0 0 0 3.2V16a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.6a1.7 1.7 0 0 0 0-3.2z"/><path d="M9 6v12" stroke-dasharray="2 3"/>',
+  filter:'<path d="M4 5h16M7 12h10M10 19h4"/>',
+  save:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v6h8V4"/><path d="M8 14h8v6H8z"/>',
+  chevronL:'<path d="M14.5 6l-6 6 6 6"/>',
+  chevronR:'<path d="M9.5 6l6 6-6 6"/>',
+};
+function icon(name,cls=''){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="${cls}">${ICONS[name]||ICONS.dashboard}</svg>`;}
+
+/* ---------------------- UTILITIES ---------------------- */
+const FA_MONTHS=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+const uid = ()=> 'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const todayISO = ()=> new Date().toISOString().slice(0,10);
+function faNum(n){ return String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]); }
+function fmtDate(iso){ if(!iso) return '—'; const d=new Date(iso+'T00:00:00'); if(isNaN(d)) return iso; return faNum(d.getFullYear())+'/'+faNum(String(d.getMonth()+1).padStart(2,'0'))+'/'+faNum(String(d.getDate()).padStart(2,'0')); }
+function daysBetween(a,b){ return Math.round((new Date(b)-new Date(a))/86400000); }
+function escapeHtml(s){ return String(s??'').replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(msg, type='info', undoCb=null){
+  const box=document.getElementById('toastStack');
+  const el=document.createElement('div'); el.className='toast';
+  const colors={success:'success',danger:'danger',warning:'warning',info:'info'};
+  const ic={success:'check',danger:'alert',warning:'alert',info:'bell'};
+  el.innerHTML=`<div class="t-ic badge ${colors[type]||'info'}" style="border-radius:9px;">${icon(ic[type]||'bell')}</div><span>${escapeHtml(msg)}</span>`;
+  if(undoCb){ const b=document.createElement('button'); b.textContent='بازگردانی'; b.onclick=()=>{undoCb(); el.remove();}; el.appendChild(b); }
+  box.appendChild(el);
+  setTimeout(()=>{ el.style.transition='.3s'; el.style.opacity='0'; el.style.transform='translateY(10px)'; setTimeout(()=>el.remove(),300); }, undoCb?5200:3400);
+}
+function statusClass(s){
+  if(!s) return 'neutral';
+  const success=['تکمیل','برگزار شد','حل شده','تایید','انجام شد','برطرف','فعال - پایدار','پرداخت شد'];
+  const danger=['لغو','رد شده','متوقف','در خطر','بحرانی','فعال'];
+  const warning=['انتظار','بررسی','تحت کنترل','در جریان','معوق','هشدار'];
+  const info=['برنامه‌ریزی','ثبت شده','در صف','ارجاع','در حال اجرا','ایجاد شده','جدید'];
+  if(success.some(k=>s.includes(k))) return 'success';
+  if(danger.some(k=>s.includes(k))) return 'danger';
+  if(warning.some(k=>s.includes(k))) return 'warning';
+  if(info.some(k=>s.includes(k))) return 'info';
+  return 'neutral';
+}
+function priorityColor(p){ return p==='بالا'?'danger':p==='متوسط'?'warning':'success'; }
+
+/* ---------------------- DATA STORE ---------------------- */
+const STORAGE_KEY='gms_governorate_data_v1';
+const SETTINGS_KEY='gms_settings_v1';
+
+function seedData(){
+  const t=todayISO();
+  const plus=(n)=>{ const d=new Date(); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+  return {
+    meetings:[
+      {id:uid(),title:'جلسه ستاد اقتصاد مقاومتی',date:t,time:'10:00',location:'سالن جلسات فرمانداری',participants:'معاونین، روسای ادارات اقتصادی',agenda:'بررسی طرح‌های اشتغال‌زایی شهرستان',priority:'بالا',status:'برنامه‌ریزی شده'},
+      {id:uid(),title:'نشست هماهنگی عمرانی',date:t,time:'13:30',location:'دفتر معاونت عمرانی',participants:'مهندسین ناظر پروژه‌ها',agenda:'گزارش پیشرفت پروژه‌های راه‌سازی',priority:'متوسط',status:'برنامه‌ریزی شده'},
+      {id:uid(),title:'دیدار با هیات سرمایه‌گذار',date:plus(1),time:'09:00',location:'دفتر فرماندار',participants:'اتاق بازرگانی، سرمایه‌گذاران',agenda:'بررسی مشوق‌های سرمایه‌گذاری منطقه',priority:'بالا',status:'برنامه‌ریزی شده'},
+      {id:uid(),title:'جلسه شورای اداری',date:plus(-2),time:'08:30',location:'سالن اجتماعات',participants:'مدیران ادارات کل',agenda:'جمع‌بندی عملکرد ماهانه',priority:'متوسط',status:'برگزار شد'},
+    ],
+    resolutions:[
+      {id:uid(),title:'الزام ادارات به پاسخ‌گویی ۴۸ ساعته',assignedTo:'معاونت اداری و مالی',dueDate:plus(5),status:'در حال اجرا',priority:'بالا',description:'ابلاغ به کلیه ادارات تابعه',progress:60},
+      {id:uid(),title:'تسریع صدور پروانه ساخت واحدهای صنعتی',assignedTo:'اداره صنعت، معدن و تجارت',dueDate:plus(-1),status:'در انتظار',priority:'بالا',description:'کاهش زمان صدور از ۴۵ به ۱۵ روز',progress:35},
+      {id:uid(),title:'ساماندهی بازارچه‌های محلی',assignedTo:'شهرداری',dueDate:plus(10),status:'ارجاع شده',priority:'متوسط',description:'',progress:10},
+      {id:uid(),title:'تکمیل پروژه آبرسانی روستایی',assignedTo:'آب و فاضلاب روستایی',dueDate:plus(20),status:'تکمیل شده',priority:'بالا',description:'',progress:100},
+    ],
+    correspondence:[
+      {id:uid(),type:'وارده',refNumber:'IN-4021',subject:'درخواست تخصیص اعتبار عمرانی',party:'استانداری',date:t,priority:'بالا',status:'در جریان'},
+      {id:uid(),type:'صادره',refNumber:'OUT-1187',subject:'ابلاغ مصوبه شورای اداری',party:'کلیه ادارات',date:t,priority:'متوسط',status:'بایگانی شده'},
+      {id:uid(),type:'وارده',refNumber:'IN-4022',subject:'شکایت از تاخیر پروژه راه روستایی',party:'شورای روستا',date:plus(-3),priority:'بالا',status:'ارجاع شده'},
+    ],
+    projects:[
+      {id:uid(),name:'احداث بیمارستان شهرستان',contractor:'قرارگاه سازندگی خاتم',location:'مرکز شهر',budget:850000,startDate:plus(-200),endDate:plus(160),progress:55,status:'در حال اجرا',risk:'متوسط'},
+      {id:uid(),name:'روکش آسفالت راه روستایی',contractor:'شرکت راهسازی البرز',location:'محور روستایی شرق',budget:120000,startDate:plus(-60),endDate:plus(-5),progress:70,status:'در خطر',risk:'بالا'},
+      {id:uid(),name:'توسعه شبکه فاضلاب شهری',contractor:'آب و فاضلاب استان',location:'منطقه صنعتی',budget:430000,startDate:plus(-90),endDate:plus(90),progress:40,status:'در حال اجرا',risk:'کم'},
+    ],
+    visits:[
+      {id:uid(),title:'بازدید از کارگاه پروژه بیمارستان',location:'مرکز شهر',date:t,org:'معاونت عمرانی',findings:'پیشرفت مطابق برنامه، نیاز به تسریع تامین تجهیزات',status:'انجام شده',deadline:plus(7)},
+      {id:uid(),title:'بازدید سرزده از اداره ثبت احوال',location:'مرکز شهر',date:plus(2),org:'بازرسی فرمانداری',findings:'',status:'برنامه‌ریزی شده',deadline:plus(2)},
+    ],
+    citizenRequests:[
+      {id:uid(),trackingCode:'GOV-73410',citizenName:'حسین رضایی',type:'شکایت',description:'عدم رسیدگی به وضعیت آب شرب روستا',location:'روستای سفیدآب',date:t,status:'در حال بررسی'},
+      {id:uid(),trackingCode:'GOV-73411',citizenName:'زهرا احمدی',type:'مشکل زیرساخت',description:'چاله‌های خطرناک در جاده اصلی',location:'بلوار امام',date:plus(-1),status:'ارجاع شده'},
+      {id:uid(),trackingCode:'GOV-73412',citizenName:'علی محمدی',type:'درخواست سرمایه‌گذاری',description:'درخواست زمین برای احداث کارگاه',location:'شهرک صنعتی',date:plus(-4),status:'حل شده'},
+    ],
+    appointments:[
+      {id:uid(),citizenName:'مریم کریمی',requestedDate:plus(1),priority:'متوسط',subject:'درخواست وام اشتغال روستایی',status:'تایید شده',notes:''},
+      {id:uid(),citizenName:'اکبر نوری',requestedDate:t,priority:'بالا',subject:'شکایت از عملکرد دهیاری',status:'در صف',notes:''},
+    ],
+    investments:[
+      {id:uid(),investorName:'گروه صنعتی پارسیان',company:'پارسیان تولید',sector:'صنایع غذایی',permitsStatus:'در حال بررسی',progress:45,status:'در حال اجرا'},
+      {id:uid(),investorName:'هلدینگ آریا',company:'آریا انرژی',sector:'انرژی‌های تجدیدپذیر',permitsStatus:'صادر شده',progress:80,status:'در حال اجرا'},
+    ],
+    crises:[
+      {id:uid(),type:'قطع برق',location:'منطقه صنعتی',severity:'متوسط',teamsAssigned:'تیم برق منطقه‌ای',status:'تحت کنترل',date:plus(-1)},
+    ],
+    notifications:[
+      {id:uid(),title:'خوش‌آمدید',message:'سامانه مدیریت هوشمند فرمانداری راه‌اندازی شد.',read:true,date:t,kind:'info'}
+    ],
+    aiChat:[
+      {role:'bot',text:'سلام، من دستیار هوشمند فرمانداری هستم. می‌توانید درباره وضعیت جلسات، مصوبات، پروژه‌ها یا درخواست‌های شهروندی از من بپرسید.'}
+    ],
+  };
+}
+
+let DB = null;
+function loadDB(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    DB = raw ? JSON.parse(raw) : seedData();
+    if(!raw) saveDB();
+  }catch(e){ DB = seedData(); saveDB(); }
+}
+function saveDB(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); }
+
+let SETTINGS = null;
+function loadSettings(){
+  try{
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    SETTINGS = raw ? JSON.parse(raw) : {theme:'dark', officeName:'فرمانداری شهرستان', managerName:'دفتر فرماندار'};
+    if(!raw) saveSettings();
+  }catch(e){ SETTINGS = {theme:'dark', officeName:'فرمانداری شهرستان', managerName:'دفتر فرماندار'}; }
+}
+function saveSettings(){ localStorage.setItem(SETTINGS_KEY, JSON.stringify(SETTINGS)); }
+
+/* ---------------------- MODULE CONFIG ---------------------- */
+const MODULES = {
+  meetings:{ label:'مدیریت جلسات', icon:'users', single:'جلسه', color:'info',
+    columns:[['title','عنوان'],['date','تاریخ'],['time','ساعت'],['location','مکان'],['priority','اولویت'],['status','وضعیت']],
+    fields:[
+      {key:'title',label:'عنوان جلسه',type:'text',required:true},
+      {key:'date',label:'تاریخ',type:'date',required:true},
+      {key:'time',label:'ساعت',type:'time'},
+      {key:'location',label:'مکان برگزاری',type:'text'},
+      {key:'participants',label:'شرکت‌کنندگان',type:'text'},
+      {key:'agenda',label:'دستور جلسه / صورتجلسه',type:'textarea'},
+      {key:'priority',label:'اولویت',type:'select',options:['بالا','متوسط','پایین']},
+      {key:'status',label:'وضعیت',type:'select',options:['برنامه‌ریزی شده','برگزار شد','لغو شد']},
+    ]},
+  resolutions:{ label:'مدیریت مصوبات', icon:'check', single:'مصوبه', color:'success',
+    columns:[['title','عنوان مصوبه'],['assignedTo','واحد مسئول'],['dueDate','مهلت'],['progress','پیشرفت'],['priority','اولویت'],['status','وضعیت']],
+    fields:[
+      {key:'title',label:'عنوان مصوبه',type:'text',required:true},
+      {key:'assignedTo',label:'واحد / شخص مسئول',type:'text'},
+      {key:'dueDate',label:'مهلت انجام',type:'date'},
+      {key:'progress',label:'درصد پیشرفت',type:'number'},
+      {key:'priority',label:'اولویت',type:'select',options:['بالا','متوسط','پایین']},
+      {key:'status',label:'وضعیت گردش کار',type:'select',options:['ایجاد شده','ارجاع شده','در حال اجرا','در انتظار','تکمیل شده','تایید شده','بایگانی شده']},
+      {key:'description',label:'توضیحات',type:'textarea'},
+    ]},
+  correspondence:{ label:'مکاتبات اداری', icon:'mail', single:'مکاتبه', color:'info',
+    columns:[['refNumber','شماره نامه'],['type','نوع'],['subject','موضوع'],['party','طرف مکاتبه'],['date','تاریخ'],['status','وضعیت']],
+    fields:[
+      {key:'refNumber',label:'شماره ثبت',type:'text'},
+      {key:'type',label:'نوع نامه',type:'select',options:['وارده','صادره']},
+      {key:'subject',label:'موضوع',type:'text',required:true},
+      {key:'party',label:'طرف مکاتبه',type:'text'},
+      {key:'date',label:'تاریخ',type:'date'},
+      {key:'priority',label:'اولویت',type:'select',options:['بالا','متوسط','پایین']},
+      {key:'status',label:'وضعیت',type:'select',options:['در جریان','ارجاع شده','بایگانی شده']},
+    ]},
+  projects:{ label:'پروژه‌های عمرانی', icon:'briefcase', single:'پروژه', color:'warning',
+    columns:[['name','نام پروژه'],['contractor','پیمانکار'],['budget','بودجه (میلیون ریال)'],['progress','پیشرفت'],['risk','ریسک'],['status','وضعیت']],
+    fields:[
+      {key:'name',label:'نام پروژه',type:'text',required:true},
+      {key:'contractor',label:'پیمانکار',type:'text'},
+      {key:'location',label:'محل اجرا',type:'text'},
+      {key:'budget',label:'بودجه (میلیون ریال)',type:'number'},
+      {key:'startDate',label:'تاریخ شروع',type:'date'},
+      {key:'endDate',label:'تاریخ پایان',type:'date'},
+      {key:'progress',label:'درصد پیشرفت',type:'number'},
+      {key:'risk',label:'سطح ریسک',type:'select',options:['کم','متوسط','بالا']},
+      {key:'status',label:'وضعیت',type:'select',options:['در حال اجرا','متوقف','تکمیل شده','در خطر']},
+    ]},
+  visits:{ label:'بازدیدهای میدانی', icon:'pin', single:'بازدید', color:'info',
+    columns:[['title','عنوان بازدید'],['location','مکان'],['org','سازمان مسئول'],['date','تاریخ'],['status','وضعیت']],
+    fields:[
+      {key:'title',label:'عنوان بازدید',type:'text',required:true},
+      {key:'location',label:'مکان',type:'text'},
+      {key:'org',label:'سازمان مسئول پیگیری',type:'text'},
+      {key:'date',label:'تاریخ بازدید',type:'date'},
+      {key:'deadline',label:'مهلت رفع مشکل',type:'date'},
+      {key:'findings',label:'مشاهدات و مسائل',type:'textarea'},
+      {key:'status',label:'وضعیت',type:'select',options:['برنامه‌ریزی شده','انجام شده']},
+    ]},
+  citizenRequests:{ label:'پرتال شهروندی', icon:'chatround', single:'درخواست', color:'danger',
+    columns:[['trackingCode','کد رهگیری'],['citizenName','نام شهروند'],['type','نوع'],['location','محل'],['date','تاریخ'],['status','وضعیت']],
+    fields:[
+      {key:'citizenName',label:'نام شهروند',type:'text',required:true},
+      {key:'type',label:'نوع درخواست',type:'select',options:['شکایت','پیشنهاد','درخواست','گزارش تخلف','مشکل زیرساخت','درخواست سرمایه‌گذاری']},
+      {key:'location',label:'محل مورد نظر',type:'text'},
+      {key:'description',label:'شرح درخواست',type:'textarea'},
+      {key:'status',label:'وضعیت پیگیری',type:'select',options:['ثبت شده','در حال بررسی','ارجاع شده','حل شده','رد شده']},
+    ]},
+  appointments:{ label:'نوبت‌دهی مردمی', icon:'clock', single:'نوبت', color:'info',
+    columns:[['citizenName','نام شهروند'],['subject','موضوع'],['requestedDate','تاریخ درخواستی'],['priority','اولویت'],['status','وضعیت']],
+    fields:[
+      {key:'citizenName',label:'نام شهروند',type:'text',required:true},
+      {key:'subject',label:'موضوع ملاقات',type:'text'},
+      {key:'requestedDate',label:'تاریخ درخواستی',type:'date'},
+      {key:'priority',label:'اولویت',type:'select',options:['بالا','متوسط','پایین']},
+      {key:'status',label:'وضعیت',type:'select',options:['در صف','تایید شده','انجام شده','لغو شد']},
+      {key:'notes',label:'یادداشت',type:'textarea'},
+    ]},
+  investments:{ label:'مدیریت سرمایه‌گذاری', icon:'invest', single:'پرونده سرمایه‌گذاری', color:'success',
+    columns:[['investorName','سرمایه‌گذار'],['company','شرکت'],['sector','حوزه'],['permitsStatus','وضعیت مجوز'],['progress','پیشرفت'],['status','وضعیت']],
+    fields:[
+      {key:'investorName',label:'نام سرمایه‌گذار',type:'text',required:true},
+      {key:'company',label:'نام شرکت',type:'text'},
+      {key:'sector',label:'حوزه فعالیت',type:'text'},
+      {key:'permitsStatus',label:'وضعیت مجوزها',type:'select',options:['در حال بررسی','صادر شده','رد شده']},
+      {key:'progress',label:'درصد پیشرفت پرونده',type:'number'},
+      {key:'status',label:'وضعیت کلی',type:'select',options:['در حال اجرا','تکمیل شده','متوقف']},
+    ]},
+  crises:{ label:'مدیریت بحران', icon:'alert', single:'رخداد بحران', color:'danger',
+    columns:[['type','نوع بحران'],['location','محل'],['severity','شدت'],['teamsAssigned','تیم اعزامی'],['status','وضعیت']],
+    fields:[
+      {key:'type',label:'نوع بحران',type:'select',options:['سیل','زلزله','آتش‌سوزی','قطع برق','قطع آب','سایر']},
+      {key:'location',label:'محل رخداد',type:'text'},
+      {key:'severity',label:'شدت',type:'select',options:['کم','متوسط','بالا','بحرانی']},
+      {key:'teamsAssigned',label:'تیم‌های اعزامی',type:'text'},
+      {key:'date',label:'تاریخ',type:'date'},
+      {key:'status',label:'وضعیت',type:'select',options:['فعال','تحت کنترل','برطرف شده']},
+    ]},
+};
+
+/* ---------------------- NAVIGATION ---------------------- */
+const NAV = [
+  {group:'مدیریت راهبردی', items:[
+    {key:'dashboard', label:'داشبورد فرماندار', icon:'dashboard'},
+    {key:'calendar', label:'تقویم هوشمند', icon:'calendar'},
+    {key:'ai', label:'دستیار هوشمند', icon:'cpu'},
+  ]},
+  {group:'فرآیندهای اداری', items:[
+    {key:'meetings', label:'جلسات', icon:'users'},
+    {key:'resolutions', label:'مصوبات', icon:'check'},
+    {key:'correspondence', label:'مکاتبات', icon:'mail'},
+    {key:'projects', label:'پروژه‌ها', icon:'briefcase'},
+    {key:'visits', label:'بازدید میدانی', icon:'pin'},
+  ]},
+  {group:'خدمات شهروندی', items:[
+    {key:'citizenRequests', label:'پرتال شهروندی', icon:'chatround'},
+    {key:'appointments', label:'نوبت‌دهی', icon:'clock'},
+    {key:'investments', label:'سرمایه‌گذاری', icon:'invest'},
+    {key:'crises', label:'مدیریت بحران', icon:'alert'},
+  ]},
+  {group:'نظارت و سیستم', items:[
+    {key:'performance', label:'عملکرد ادارات', icon:'bar'},
+    {key:'notifications', label:'اعلان‌ها', icon:'bell'},
+    {key:'settings', label:'تنظیمات', icon:'settings'},
+  ]},
+];
+const PAGE_LABELS = Object.fromEntries(NAV.flatMap(g=>g.items).map(i=>[i.key,i.label]));
+
+let currentPage = 'dashboard';
+let searchQuery = '';
+
+function buildSidebar(){
+  const host=document.getElementById('navHost');
+  host.innerHTML = NAV.map(g=>`
+    <div class="nav-group-label">${g.group}</div>
+    ${g.items.map(it=>`
+      <div class="nav-item" data-page="${it.key}">
+        ${icon(it.icon)}<span>${it.label}</span>
+        ${it.key==='notifications' ? `<span class="nav-badge" id="navNotifBadge" style="display:none;"></span>` : ''}
+        ${it.key==='citizenRequests' ? `<span class="nav-badge" id="navCitizenBadge" style="display:none;"></span>` : ''}
+      </div>`).join('')}
+  `).join('');
+  host.querySelectorAll('.nav-item').forEach(el=>{
+    el.addEventListener('click', ()=>{ goTo(el.dataset.page); if(window.innerWidth<=980) document.getElementById('sidebar').classList.remove('open'); });
+  });
+}
+function setActiveNav(){
+  document.querySelectorAll('.nav-item').forEach(el=> el.classList.toggle('active', el.dataset.page===currentPage));
+  document.getElementById('pageTitle').textContent = PAGE_LABELS[currentPage] || '';
+}
+function goTo(page){
+  currentPage = page; searchQuery=''; document.getElementById('globalSearch').value='';
+  setActiveNav();
+  renderPage(page);
+}
+
+/* ---------------------- RENDER ROUTER ---------------------- */
+function renderPage(page){
+  const host = document.getElementById('contentHost');
+  if(page==='dashboard') return host.innerHTML = renderDashboard();
+  if(page==='calendar') return renderCalendarPage(host);
+  if(page==='ai') return renderAIPage(host);
+  if(page==='performance') return host.innerHTML = renderPerformance();
+  if(page==='notifications') return renderNotificationsPage(host);
+  if(page==='settings') return renderSettingsPage(host);
+  if(MODULES[page]) return renderModulePage(host, page);
+  host.innerHTML = `<div class="empty-state">صفحه یافت نشد</div>`;
+}
+
+/* ---------------------- DASHBOARD ---------------------- */
+function computeAlerts(){
+  const alerts=[];
+  const t=todayISO();
+  DB.resolutions.forEach(r=>{ if(r.dueDate && r.dueDate<t && r.status!=='تکمیل شده' && r.status!=='تایید شده' && r.status!=='بایگانی شده'){ alerts.push({kind:'danger',title:'مصوبه معوق',msg:r.title, module:'resolutions'}); }});
+  DB.projects.forEach(p=>{ if(p.status==='در خطر' || (p.endDate && p.endDate<t && p.progress<100)){ alerts.push({kind:'danger',title:'پروژه در خطر تاخیر',msg:p.name, module:'projects'}); }});
+  DB.citizenRequests.forEach(c=>{ if(c.status==='ثبت شده' || c.status==='در حال بررسی'){ alerts.push({kind:'warning',title:'درخواست شهروندی در انتظار',msg:c.citizenName+' — '+c.type, module:'citizenRequests'}); }});
+  DB.crises.forEach(c=>{ if(c.status==='فعال'){ alerts.push({kind:'danger',title:'بحران فعال',msg:c.type+' در '+c.location, module:'crises'}); }});
+  DB.meetings.forEach(m=>{ if(m.date===t && m.status==='برنامه‌ریزی شده'){ alerts.push({kind:'info',title:'جلسه امروز',msg:m.title+' ساعت '+ (m.time||''), module:'meetings'}); }});
+  return alerts;
+}
+function renderMiniBarChart(canvasId, labels, values, color){
+  requestAnimationFrame(()=>{
+    const cv=document.getElementById(canvasId); if(!cv) return;
+    const ctx=cv.getContext('2d');
+    const W=cv.width=cv.clientWidth*2, H=cv.height=cv.clientHeight*2;
+    ctx.scale(1,1); ctx.clearRect(0,0,W,H);
+    const max=Math.max(1,...values);
+    const barW = W/values.length*0.55;
+    const gap = W/values.length;
+    values.forEach((v,i)=>{
+      const h=(v/max)*(H-40);
+      const x=i*gap + (gap-barW)/2;
+      const y=H-h-24;
+      const grad=ctx.createLinearGradient(0,y,0,H-24);
+      grad.addColorStop(0,color); grad.addColorStop(1,color+'55');
+      ctx.fillStyle=grad;
+      roundRect(ctx,x,y,barW,h,8); ctx.fill();
+      ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--text-dim');
+      ctx.font='20px Vazirmatn'; ctx.textAlign='center';
+      ctx.fillText(labels[i], x+barW/2, H-4);
+    });
+  });
+}
+function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function renderDonut(canvasId, segments){
+  requestAnimationFrame(()=>{
+    const cv=document.getElementById(canvasId); if(!cv) return;
+    const ctx=cv.getContext('2d');
+    const size=Math.min(cv.clientWidth,cv.clientHeight)*2;
+    cv.width=size; cv.height=size;
+    const cx=size/2, cy=size/2, rOuter=size*0.42, rInner=size*0.28;
+    const total=segments.reduce((a,s)=>a+s.value,0)||1;
+    let start=-Math.PI/2;
+    segments.forEach(s=>{
+      const angle=(s.value/total)*Math.PI*2;
+      ctx.beginPath(); ctx.moveTo(cx,cy);
+      ctx.arc(cx,cy,rOuter,start,start+angle); ctx.closePath(); ctx.fillStyle=s.color; ctx.fill();
+      start+=angle;
+    });
+    ctx.globalCompositeOperation='destination-out';
+    ctx.beginPath(); ctx.arc(cx,cy,rInner,0,Math.PI*2); ctx.fill();
+    ctx.globalCompositeOperation='source-over';
+    ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--text');
+    ctx.font='700 '+(size*0.09)+'px Vazirmatn'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(faNum(total), cx, cy);
+  });
+}
+function renderDashboard(){
+  const t=todayISO();
+  const meetingsToday = DB.meetings.filter(m=>m.date===t).length;
+  const visitsToday = DB.visits.filter(v=>v.date===t).length;
+  const unreadLetters = DB.correspondence.filter(c=>c.status==='در جریان').length;
+  const pendingResolutions = DB.resolutions.filter(r=>!['تکمیل شده','تایید شده','بایگانی شده'].includes(r.status)).length;
+  const delayedProjects = DB.projects.filter(p=>p.status==='در خطر').length;
+  const alerts = computeAlerts();
+  const openCitizen = DB.citizenRequests.filter(c=>!['حل شده','رد شده'].includes(c.status)).length;
+
+  const now=new Date();
+  const dow=['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'][now.getDay()];
+
+  const statusCounts = {};
+  DB.resolutions.forEach(r=> statusCounts[r.status]=(statusCounts[r.status]||0)+1);
+  const donutSegs = Object.entries(statusCounts).map(([k,v],i)=>({label:k,value:v,color:['#2f96b3','#d9b556','#33a874','#e2685a','#5a97d8','#7c6fd6'][i%6]}));
+
+  const weekLabels=[]; const weekVals=[];
+  for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); const iso=d.toISOString().slice(0,10);
+    weekLabels.push(['ی','د','س','چ','پ','ج','ش'][d.getDay()]);
+    weekVals.push(DB.meetings.filter(m=>m.date===iso).length + DB.visits.filter(v=>v.date===iso).length);
+  }
+
+  setTimeout(()=>{
+    renderMiniBarChart('chartActivity', weekLabels, weekVals, '#2f96b3');
+    renderDonut('chartDonut', donutSegs.length?donutSegs:[{label:'—',value:1,color:'#3a4a5a'}]);
+  },0);
+
+  const statCards = [
+    {label:'جلسات امروز', value:meetingsToday, icon:'users', color:'info', page:'meetings'},
+    {label:'بازدیدهای امروز', value:visitsToday, icon:'pin', color:'success', page:'visits'},
+    {label:'مکاتبات در جریان', value:unreadLetters, icon:'mail', color:'warning', page:'correspondence'},
+    {label:'مصوبات معوق', value:pendingResolutions, icon:'check', color:'danger', page:'resolutions'},
+    {label:'پروژه‌های در خطر', value:delayedProjects, icon:'briefcase', color:'danger', page:'projects'},
+    {label:'درخواست‌های باز شهروندان', value:openCitizen, icon:'chatround', color:'info', page:'citizenRequests'},
+    {label:'پرونده‌های سرمایه‌گذاری فعال', value:DB.investments.filter(i=>i.status==='در حال اجرا').length, icon:'invest', color:'success', page:'investments'},
+    {label:'بحران‌های فعال', value:DB.crises.filter(c=>c.status==='فعال').length, icon:'alert', color:'danger', page:'crises'},
+  ];
+
+  return `
+  <div class="page-head">
+    <div>
+      <h1>سلام، دفتر فرماندار 👋</h1>
+      <p>امروز ${dow}، ${fmtDate(t)} — خلاصه وضعیت شهرستان در یک نگاه</p>
+    </div>
+    <div class="head-actions">
+      <button class="btn" onclick="goTo('ai')">${icon('cpu')}خلاصه هوشمند امروز</button>
+      <button class="btn primary" onclick="openCreateModal('meetings')">${icon('plus')}جلسه جدید</button>
+    </div>
+  </div>
+
+  <div class="grid cols-4">
+    ${statCards.map(c=>`
+      <div class="card stat-card hover" onclick="goTo('${c.page}')" style="cursor:pointer;">
+        <div class="stat-top">
+          <div class="stat-icon badge ${c.color}" style="border-radius:12px;">${icon(c.icon)}</div>
+        </div>
+        <div class="stat-value">${faNum(c.value)}</div>
+        <div class="stat-label">${c.label}</div>
+      </div>
+    `).join('')}
+  </div>
+
+  <div class="grid cols-3 mt20">
+    <div class="card pad-lg hover" style="grid-column:span 2;">
+      <div class="flex-between"><div><div class="section-title">فعالیت هفتگی (جلسات و بازدیدها)</div><div class="section-sub">هفت روز اخیر</div></div></div>
+      <div style="height:200px;"><canvas id="chartActivity" style="width:100%; height:100%;"></canvas></div>
+    </div>
+    <div class="card pad-lg hover">
+      <div class="section-title">وضعیت مصوبات</div>
+      <div class="section-sub">توزیع بر اساس مرحله گردش کار</div>
+      <div style="height:150px; display:flex; align-items:center; justify-content:center;"><canvas id="chartDonut" style="width:150px; height:150px;"></canvas></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; justify-content:center;">
+        ${Object.entries(statusCounts).map(([k,v],i)=>`<span class="tag" style="border-right:3px solid ${['#2f96b3','#d9b556','#33a874','#e2685a','#5a97d8','#7c6fd6'][i%6]}">${k} (${faNum(v)})</span>`).join('')||'<span class="tag">داده‌ای ثبت نشده</span>'}
+      </div>
+    </div>
+  </div>
+
+  <div class="grid cols-3 mt20">
+    <div class="card pad-lg hover">
+      <div class="section-title">⚠️ هشدارهای بحرانی</div>
+      <div class="section-sub">مواردی که نیاز به توجه فوری دارند</div>
+      <div class="list-clean">
+        ${alerts.length? alerts.slice(0,6).map(a=>`
+          <div class="list-row" style="cursor:pointer;" onclick="goTo('${a.module}')">
+            <div class="list-ic badge ${a.kind}" style="border-radius:10px;">${icon(a.kind==='danger'?'alert':a.kind==='warning'?'alert':'bell')}</div>
+            <div style="min-width:0;"><div style="font-weight:700; font-size:12.5px;">${escapeHtml(a.title)}</div><div class="text-dim" style="font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(a.msg)}</div></div>
+          </div>`).join('') : `<div class="empty-state" style="padding:24px;">${icon('check')}<br>هیچ هشدار بحرانی وجود ندارد</div>`}
+      </div>
+    </div>
+    <div class="card pad-lg hover">
+      <div class="section-title">جلسات و بازدیدهای امروز</div>
+      <div class="section-sub">برنامه زمان‌بندی شده برای ${fmtDate(t)}</div>
+      <div class="list-clean">
+        ${[...DB.meetings.filter(m=>m.date===t).map(m=>({...m,typ:'جلسه'})), ...DB.visits.filter(v=>v.date===t).map(v=>({...v,typ:'بازدید'}))]
+          .sort((a,b)=>(a.time||'').localeCompare(b.time||''))
+          .map(x=>`
+          <div class="list-row">
+            <div class="list-ic badge info" style="border-radius:10px;">${icon(x.typ==='جلسه'?'users':'pin')}</div>
+            <div style="min-width:0; flex:1;"><div style="font-weight:700; font-size:12.5px;">${escapeHtml(x.title)}</div><div class="text-dim" style="font-size:11.5px;">${x.typ} · ${escapeHtml(x.location||'')}</div></div>
+            <span class="tag">${x.time||''}</span>
+          </div>`).join('') || `<div class="empty-state" style="padding:24px;">${icon('calendar')}<br>برنامه‌ای برای امروز ثبت نشده</div>`}
+      </div>
+    </div>
+    <div class="card pad-lg hover">
+      <div class="flex-between"><div class="section-title">ساعت و تقویم</div></div>
+      <div style="text-align:center; padding:10px 0;">
+        <div style="font-size:38px; font-weight:800; letter-spacing:2px;" id="bigClock">--:--:--</div>
+        <div class="text-dim" style="font-size:12.5px; margin-top:4px;">${dow} — ${fmtDate(t)}</div>
+      </div>
+      <div class="divider"></div>
+      <div class="section-title" style="font-size:12.5px;">دسترسی سریع</div>
+      <div class="chip-actions">
+        <button class="pill" onclick="openCreateModal('correspondence')">+ مکاتبه</button>
+        <button class="pill" onclick="openCreateModal('resolutions')">+ مصوبه</button>
+        <button class="pill" onclick="openCreateModal('citizenRequests')">+ درخواست شهروند</button>
+        <button class="pill" onclick="goTo('calendar')">مشاهده تقویم</button>
+      </div>
+    </div>
+  </div>
+  `;
+}
+
+/* ---------------------- GENERIC MODULE (TABLE + CRUD) ---------------------- */
+let editingContext = null; // {module, id}
+
+function renderModulePage(host, moduleKey){
+  const cfg = MODULES[moduleKey];
+  const items = DB[moduleKey] || [];
+  host.innerHTML = `
+    <div class="page-head">
+      <div><h1>${cfg.label}</h1><p>${faNum(items.length)} مورد ثبت شده — مدیریت کامل چرخه ${cfg.single}</p></div>
+      <div class="head-actions">
+        <button class="btn" onclick="exportModuleCSV('${moduleKey}')">${icon('download')} خروجی اکسل</button>
+        <button class="btn primary" onclick="openCreateModal('${moduleKey}')">${icon('plus')} ${cfg.single} جدید</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="table-wrap" id="tableHost-${moduleKey}"></div>
+    </div>
+  `;
+  renderModuleTable(moduleKey);
+}
+function renderModuleTable(moduleKey){
+  const cfg = MODULES[moduleKey];
+  let items = (DB[moduleKey]||[]);
+  if(searchQuery){
+    const q=searchQuery.toLowerCase();
+    items = items.filter(it=> Object.values(it).some(v=> String(v??'').toLowerCase().includes(q)));
+  }
+  const host = document.getElementById('tableHost-'+moduleKey);
+  if(!host) return;
+  if(!items.length){ host.innerHTML = `<div class="empty-state">${icon('filter')}<br><b>موردی یافت نشد</b>هنوز داده‌ای ثبت نشده یا با جستجوی شما مطابقت ندارد</div>`; return; }
+  host.innerHTML = `
+    <table>
+      <thead><tr>${cfg.columns.map(c=>`<th>${c[1]}</th>`).join('')}<th style="text-align:left;">عملیات</th></tr></thead>
+      <tbody>
+        ${items.map(it=>`
+          <tr>
+            ${cfg.columns.map(c=>{
+              const val = it[c[0]];
+              if(c[0]==='status') return `<td><span class="badge ${statusClass(val)}">${escapeHtml(val||'—')}</span></td>`;
+              if(c[0]==='priority') return `<td><span class="badge ${priorityColor(val)}">${escapeHtml(val||'—')}</span></td>`;
+              if(c[0]==='progress') return `<td style="min-width:120px;"><div class="progress-track"><div class="progress-fill" style="width:${val||0}%"></div></div><div class="text-dim" style="font-size:10.5px; margin-top:3px;">${faNum(val||0)}٪</div></td>`;
+              if(c[0]==='date'||c[0]==='dueDate'||c[0]==='requestedDate') return `<td>${fmtDate(val)}</td>`;
+              if(c[0]==='budget') return `<td>${val?faNum(val.toLocaleString()):'—'}</td>`;
+              if(c[0]==='trackingCode') return `<td><span class="tag">${escapeHtml(val||'')}</span></td>`;
+              return `<td>${escapeHtml(val||'—')}</td>`;
+            }).join('')}
+            <td class="actions">
+              <button class="row-icon-btn" title="ویرایش" onclick="openEditModal('${moduleKey}','${it.id}')">${icon('edit')}</button>
+              <button class="row-icon-btn" title="حذف" onclick="deleteItem('${moduleKey}','${it.id}')">${icon('trash')}</button>
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function openCreateModal(moduleKey){
+  editingContext = {module:moduleKey, id:null};
+  buildModuleModal(moduleKey, {});
+}
+function openEditModal(moduleKey, id){
+  const item = (DB[moduleKey]||[]).find(x=>x.id===id);
+  if(!item) return;
+  editingContext = {module:moduleKey, id};
+  buildModuleModal(moduleKey, item);
+}
+function buildModuleModal(moduleKey, item){
+  const cfg = MODULES[moduleKey];
+  const box = document.getElementById('modalBox');
+  box.innerHTML = `
+    <div class="modal-head"><h3>${item.id?'ویرایش':'ثبت'} ${cfg.single}</h3><button class="modal-close" onclick="closeModal()">${icon('x')}</button></div>
+    <div class="modal-body" id="modalFields">
+      ${cfg.fields.map(f=>renderField(f, item[f.key])).join('')}
+    </div>
+    <div class="modal-foot">
+      <button class="btn ghost" onclick="closeModal()">انصراف</button>
+      <button class="btn primary" onclick="saveModuleItem('${moduleKey}')">${icon('save')} ذخیره</button>
+    </div>
+  `;
+  openModal();
+}
+function renderField(f, value){
+  const val = value ?? '';
+  if(f.type==='textarea'){
+    return `<div class="field"><label>${f.label}</label><textarea data-key="${f.key}">${escapeHtml(val)}</textarea></div>`;
+  }
+  if(f.type==='select'){
+    return `<div class="field"><label>${f.label}</label><select data-key="${f.key}">${f.options.map(o=>`<option ${o===val?'selected':''}>${o}</option>`).join('')}</select></div>`;
+  }
+  return `<div class="field"><label>${f.label}${f.required?' *':''}</label><input type="${f.type}" data-key="${f.key}" value="${escapeHtml(val)}"></div>`;
+}
+function saveModuleItem(moduleKey){
+  const cfg = MODULES[moduleKey];
+  const fields = document.querySelectorAll('#modalFields [data-key]');
+  const obj = {};
+  let missingRequired=false;
+  fields.forEach(f=>{
+    const key=f.dataset.key;
+    let v=f.value;
+    if(f.tagName==='INPUT' && f.type==='number') v = v===''? 0 : Number(v);
+    obj[key]=v;
+    const fieldCfg = cfg.fields.find(x=>x.key===key);
+    if(fieldCfg && fieldCfg.required && !String(v).trim()) missingRequired=true;
+  });
+  if(missingRequired){ toast('لطفاً فیلدهای الزامی (*) را تکمیل کنید', 'danger'); return; }
+
+  if(editingContext.id){
+    const idx = DB[moduleKey].findIndex(x=>x.id===editingContext.id);
+    DB[moduleKey][idx] = {...DB[moduleKey][idx], ...obj};
+    toast(cfg.single+' با موفقیت بروزرسانی شد', 'success');
+  } else {
+    obj.id = uid();
+    if(moduleKey==='citizenRequests'){ obj.trackingCode = 'GOV-'+Math.floor(70000+Math.random()*9999); obj.date = obj.date || todayISO(); }
+    if(!obj.date && cfg.fields.some(f=>f.key==='date')) obj.date = todayISO();
+    if(!obj.status && cfg.fields.some(f=>f.key==='status')) obj.status = cfg.fields.find(f=>f.key==='status').options[0];
+    DB[moduleKey].push(obj);
+    toast(cfg.single+' جدید ثبت شد', 'success');
+  }
+  saveDB();
+  closeModal();
+  if(currentPage===moduleKey) renderModuleTable(moduleKey);
+  if(currentPage==='dashboard') renderPage('dashboard');
+  refreshNotifBadges();
+}
+function deleteItem(moduleKey, id){
+  const idx = DB[moduleKey].findIndex(x=>x.id===id);
+  if(idx<0) return;
+  const removed = DB[moduleKey][idx];
+  DB[moduleKey].splice(idx,1);
+  saveDB();
+  renderModuleTable(moduleKey);
+  refreshNotifBadges();
+  toast('مورد حذف شد', 'warning', ()=>{
+    DB[moduleKey].splice(idx,0,removed); saveDB(); if(currentPage===moduleKey) renderModuleTable(moduleKey); refreshNotifBadges();
+  });
+}
+
+/* ---------------------- EXPORT / IMPORT ---------------------- */
+function toCSV(rows){
+  return rows.map(r=> r.map(cell=>{
+    const s = String(cell??'');
+    return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s;
+  }).join(',')).join('\r\n');
+}
+function downloadFile(filename, content, mime){
+  const blob = new Blob([content], {type:mime});
+  const url = URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click();
+  a.remove(); URL.revokeObjectURL(url);
+}
+function exportModuleCSV(moduleKey){
+  const cfg = MODULES[moduleKey];
+  const items = DB[moduleKey]||[];
+  const headers = cfg.fields.map(f=>f.label);
+  const keys = cfg.fields.map(f=>f.key);
+  const rows = [headers, ...items.map(it=> keys.map(k=>it[k]))];
+  downloadFile(`${cfg.label}.csv`, '\uFEFF'+toCSV(rows), 'text/csv;charset=utf-8;');
+  toast('فایل اکسل (CSV) دانلود شد', 'success');
+}
+function exportAllJSON(){
+  const payload = {exportedAt:new Date().toISOString(), data:DB, settings:SETTINGS};
+  downloadFile('پشتیبان-سامانه-فرمانداری.json', JSON.stringify(payload,null,2), 'application/json');
+  toast('پشتیبان کامل JSON دانلود شد', 'success');
+}
+function exportAllCSVZipLike(){
+  Object.keys(MODULES).forEach(m=> exportModuleCSV(m));
+}
+function triggerImport(){ document.getElementById('importFileInput').click(); }
+document.getElementById('importFileInput').addEventListener('change', function(e){
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    try{
+      const parsed = JSON.parse(ev.target.result);
+      const data = parsed.data || parsed;
+      DB = {...seedData(), ...data};
+      saveDB();
+      if(parsed.settings){ SETTINGS = parsed.settings; saveSettings(); applyTheme(); }
+      toast('بازیابی اطلاعات با موفقیت انجام شد', 'success');
+      renderPage(currentPage);
+      refreshNotifBadges();
+    }catch(err){ toast('فایل پشتیبان نامعتبر است', 'danger'); }
+  };
+  reader.readAsText(file);
+  e.target.value='';
+});
+
+/* ---------------------- CALENDAR ---------------------- */
+let calMonthOffset = 0;
+function renderCalendarPage(host){
+  const base = new Date(); base.setDate(1); base.setMonth(base.getMonth()+calMonthOffset);
+  const year=base.getFullYear(), month=base.getMonth();
+  const firstDow = new Date(year,month,1).getDay();
+  const daysInMonth = new Date(year,month+1,0).getDate();
+  const monthName = base.toLocaleDateString('fa-IR',{month:'long',year:'numeric'});
+  const t = todayISO();
+
+  let cells = '';
+  for(let i=0;i<firstDow;i++) cells += `<div class="cal-cell muted"></div>`;
+  for(let d=1; d<=daysInMonth; d++){
+    const iso = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const evts = DB.meetings.filter(m=>m.date===iso);
+    cells += `<div class="cal-cell ${iso===t?'today':''}" onclick="showDayEvents('${iso}')">
+      <div class="cal-daynum">${faNum(d)}</div>
+      ${evts.slice(0,2).map(e=>`<div class="cal-evt">${escapeHtml(e.title)}</div>`).join('')}
+      ${evts.length>2?`<div class="text-dim" style="font-size:9.5px;">+${faNum(evts.length-2)} مورد دیگر</div>`:''}
+    </div>`;
+  }
+
+  host.innerHTML = `
+    <div class="page-head">
+      <div><h1>تقویم هوشمند</h1><p>مشاهده و مدیریت جلسات، بازدیدها و رویدادهای رسمی</p></div>
+      <div class="head-actions">
+        <button class="btn sm" onclick="calMonthOffset--; renderCalendarPage(document.getElementById('contentHost'))">${icon('chevronR')}</button>
+        <div class="btn sm" style="pointer-events:none; min-width:140px; justify-content:center;">${monthName}</div>
+        <button class="btn sm" onclick="calMonthOffset++; renderCalendarPage(document.getElementById('contentHost'))">${icon('chevronL')}</button>
+        <button class="btn primary" onclick="openCreateModal('meetings')">${icon('plus')} رویداد جدید</button>
+      </div>
+    </div>
+    <div class="card pad-lg">
+      <div class="cal-grid">
+        ${['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'].map(d=>`<div class="cal-dow">${d}</div>`).join('')}
+        ${cells}
+      </div>
+    </div>
+    <div class="card pad-lg mt20" id="dayEventsCard" style="display:none;"></div>
+  `;
+}
+function showDayEvents(iso){
+  const card = document.getElementById('dayEventsCard');
+  const evts = DB.meetings.filter(m=>m.date===iso);
+  const visitEvts = DB.visits.filter(v=>v.date===iso);
+  card.style.display='block';
+  card.innerHTML = `
+    <div class="flex-between"><div class="section-title">رویدادهای ${fmtDate(iso)}</div><button class="btn sm ghost" onclick="document.getElementById('dayEventsCard').style.display='none'">${icon('x')}</button></div>
+    <div class="list-clean mt14">
+      ${[...evts.map(e=>({...e,typ:'جلسه'})), ...visitEvts.map(e=>({...e,typ:'بازدید'}))].map(e=>`
+        <div class="list-row">
+          <div class="list-ic badge info" style="border-radius:10px;">${icon(e.typ==='جلسه'?'users':'pin')}</div>
+          <div style="flex:1;"><div style="font-weight:700; font-size:12.5px;">${escapeHtml(e.title)}</div><div class="text-dim" style="font-size:11.5px;">${e.typ} · ${escapeHtml(e.location||'')} ${e.time?'· '+e.time:''}</div></div>
+        </div>`).join('') || `<div class="empty-state" style="padding:20px;">رویدادی برای این روز ثبت نشده</div>`}
+    </div>
+  `;
+}
+
+/* ---------------------- PERFORMANCE ---------------------- */
+function renderPerformance(){
+  const depts = [
+    {name:'معاونت عمرانی', kpi: Math.round(DB.projects.reduce((a,p)=>a+p.progress,0)/(DB.projects.length||1)), tickets: DB.projects.length},
+    {name:'معاونت اداری و مالی', kpi: 78, tickets: DB.correspondence.length},
+    {name:'امور اجتماعی و شهروندی', kpi: Math.round((DB.citizenRequests.filter(c=>c.status==='حل شده').length/(DB.citizenRequests.length||1))*100), tickets: DB.citizenRequests.length},
+    {name:'حراست و مدیریت بحران', kpi: DB.crises.some(c=>c.status==='فعال')?55:88, tickets: DB.crises.length},
+    {name:'امور اقتصادی و سرمایه‌گذاری', kpi: Math.round(DB.investments.reduce((a,i)=>a+i.progress,0)/(DB.investments.length||1))||0, tickets: DB.investments.length},
+  ];
+  return `
+  <div class="page-head"><div><h1>عملکرد ادارات</h1><p>شاخص‌های کلیدی عملکرد (KPI) واحدهای زیرمجموعه فرمانداری</p></div></div>
+  <div class="grid cols-3">
+    ${depts.map(d=>`
+      <div class="card pad-lg hover">
+        <div class="flex-between"><div class="section-title">${d.name}</div><span class="badge ${d.kpi>=75?'success':d.kpi>=50?'warning':'danger'}">${faNum(d.kpi)}٪</span></div>
+        <div class="progress-track mt14"><div class="progress-fill" style="width:${d.kpi}%"></div></div>
+        <div class="text-dim mt8" style="font-size:11.5px;">${faNum(d.tickets)} پرونده مرتبط ثبت شده</div>
+      </div>
+    `).join('')}
+  </div>
+  <div class="card pad-lg mt20">
+    <div class="section-title">رتبه‌بندی رضایت شهروندی</div>
+    <div class="section-sub">بر اساس نرخ حل درخواست‌های ثبت شده در پرتال شهروندی</div>
+    <div class="progress-track"><div class="progress-fill" style="width:${Math.round((DB.citizenRequests.filter(c=>c.status==='حل شده').length/(DB.citizenRequests.length||1))*100)}%"></div></div>
+    <div class="text-dim mt8" style="font-size:12px;">${faNum(DB.citizenRequests.filter(c=>c.status==='حل شده').length)} از ${faNum(DB.citizenRequests.length)} درخواست حل‌شده</div>
+  </div>
+  `;
+}
+
+/* ---------------------- NOTIFICATIONS PAGE ---------------------- */
+function allNotifications(){
+  const auto = computeAlerts().map(a=>({title:a.title, message:a.msg, kind:a.kind, date:todayISO(), auto:true}));
+  const manual = DB.notifications.map(n=>({...n, auto:false}));
+  return [...manual.reverse(), ...auto];
+}
+function renderNotificationsPage(host){
+  const items = allNotifications();
+  host.innerHTML = `
+    <div class="page-head">
+      <div><h1>مرکز اعلان‌ها</h1><p>هشدارهای خودکار سیستم و پیام‌های دستی</p></div>
+      <div class="head-actions"><button class="btn primary" onclick="openNotifModal()">${icon('plus')} اعلان دستی</button></div>
+    </div>
+    <div class="card pad-lg">
+      <div class="list-clean">
+        ${items.length? items.map(n=>`
+          <div class="list-row">
+            <div class="list-ic badge ${n.kind}" style="border-radius:10px;">${icon(n.kind==='danger'?'alert':n.kind==='warning'?'alert':'bell')}</div>
+            <div style="flex:1;"><div style="font-weight:700; font-size:12.8px;">${escapeHtml(n.title)}</div><div class="text-dim" style="font-size:12px;">${escapeHtml(n.message)}</div></div>
+            <span class="tag">${n.auto?'خودکار':'دستی'}</span>
+          </div>`).join('') : `<div class="empty-state">${icon('bell')}<br>اعلانی وجود ندارد</div>`}
+      </div>
+    </div>
+  `;
+}
+function openNotifModal(){
+  const box=document.getElementById('modalBox');
+  box.innerHTML = `
+    <div class="modal-head"><h3>اعلان دستی جدید</h3><button class="modal-close" onclick="closeModal()">${icon('x')}</button></div>
+    <div class="modal-body">
+      <div class="field"><label>عنوان</label><input id="notifTitle" type="text"></div>
+      <div class="field"><label>متن پیام</label><textarea id="notifMsg"></textarea></div>
+      <div class="field"><label>نوع</label><select id="notifKind"><option value="info">اطلاع‌رسانی</option><option value="warning">هشدار</option><option value="danger">بحرانی</option></select></div>
+    </div>
+    <div class="modal-foot"><button class="btn ghost" onclick="closeModal()">انصراف</button><button class="btn primary" onclick="saveNotif()">${icon('save')} ثبت</button></div>
+  `;
+  openModal();
+}
+function saveNotif(){
+  const title=document.getElementById('notifTitle').value.trim();
+  const message=document.getElementById('notifMsg').value.trim();
+  const kind=document.getElementById('notifKind').value;
+  if(!title){ toast('عنوان الزامی است','danger'); return; }
+  DB.notifications.push({id:uid(), title, message, kind, date:todayISO(), read:false});
+  saveDB(); closeModal(); toast('اعلان ثبت شد','success');
+  if(currentPage==='notifications') renderNotificationsPage(document.getElementById('contentHost'));
+  refreshNotifBadges();
+}
+
+/* ---------------------- AI ASSISTANT (rule-based) ---------------------- */
+function aiRespond(query){
+  const q = query.toLowerCase();
+  const t = todayISO();
+  if(q.includes('جلس')){
+    const list = DB.meetings.filter(m=>m.date===t);
+    return list.length? `امروز ${faNum(list.length)} جلسه دارید: ${list.map(m=>m.title+' ساعت '+ (m.time||'نامشخص')).join('، ')}.` : 'برای امروز جلسه‌ای در برنامه ثبت نشده است.';
+  }
+  if(q.includes('پروژه') && (q.includes('خطر') || q.includes('تاخیر'))){
+    const list = DB.projects.filter(p=>p.status==='در خطر');
+    return list.length? `${faNum(list.length)} پروژه در وضعیت خطر قرار دارند: ${list.map(p=>p.name).join('، ')}.` : 'در حال حاضر پروژه‌ای در وضعیت خطر ثبت نشده است.';
+  }
+  if(q.includes('مصوب') && (q.includes('معوق')||q.includes('عقب'))){
+    const list = DB.resolutions.filter(r=>r.dueDate<t && !['تکمیل شده','تایید شده','بایگانی شده'].includes(r.status));
+    return list.length? `${faNum(list.length)} مصوبه از مهلت مقرر عقب افتاده‌اند: ${list.map(r=>r.title).join('، ')}.` : 'مصوبه معوقی وجود ندارد. عملکرد پیگیری مصوبات مطلوب است.';
+  }
+  if(q.includes('شهروند') || q.includes('شکایت')){
+    const open = DB.citizenRequests.filter(c=>!['حل شده','رد شده'].includes(c.status));
+    return `${faNum(open.length)} درخواست شهروندی همچنان باز است از مجموع ${faNum(DB.citizenRequests.length)} مورد ثبت‌شده.`;
+  }
+  if(q.includes('سرمایه')){
+    return `${faNum(DB.investments.length)} پرونده سرمایه‌گذاری در سامانه ثبت شده که میانگین پیشرفت آن‌ها ${faNum(Math.round(DB.investments.reduce((a,i)=>a+i.progress,0)/(DB.investments.length||1))||0)} درصد است.`;
+  }
+  if(q.includes('بحران')){
+    const active = DB.crises.filter(c=>c.status==='فعال');
+    return active.length? `${faNum(active.length)} بحران فعال در حال مدیریت است: ${active.map(c=>c.type+' در '+c.location).join('، ')}.` : 'در حال حاضر بحران فعالی گزارش نشده است.';
+  }
+  if(q.includes('خلاصه')){
+    const alerts = computeAlerts();
+    return `خلاصه امروز: ${faNum(DB.meetings.filter(m=>m.date===t).length)} جلسه، ${faNum(DB.visits.filter(v=>v.date===t).length)} بازدید میدانی، و ${faNum(alerts.length)} هشدار نیازمند پیگیری. توصیه می‌شود ابتدا به موارد بحرانی رسیدگی شود.`;
+  }
+  return 'می‌توانید درباره جلسات امروز، پروژه‌های در خطر، مصوبات معوق، درخواست‌های شهروندی، پرونده‌های سرمایه‌گذاری یا وضعیت بحران‌ها سوال کنید.';
+}
+function renderAIPage(host){
+  host.innerHTML = `
+    <div class="page-head"><div><h1>دستیار هوشمند فرمانداری</h1><p>پرسش و پاسخ سریع مبتنی بر داده‌های زنده سامانه</p></div></div>
+    <div class="card pad-lg chat-box">
+      <div class="chat-msgs" id="chatMsgs"></div>
+      <div class="chip-actions">
+        <button class="pill" onclick="sendAIQuick('خلاصه امروز چیست؟')">خلاصه امروز</button>
+        <button class="pill" onclick="sendAIQuick('پروژه های در خطر کدامند؟')">پروژه‌های در خطر</button>
+        <button class="pill" onclick="sendAIQuick('مصوبات معوق را نشان بده')">مصوبات معوق</button>
+        <button class="pill" onclick="sendAIQuick('وضعیت شکایات شهروندان')">درخواست‌های شهروندی</button>
+      </div>
+      <div class="chat-input">
+        <input id="chatInput" placeholder="پیام خود را بنویسید..." onkeydown="if(event.key==='Enter') sendAIMessage();">
+        <button class="btn primary" onclick="sendAIMessage()">ارسال</button>
+      </div>
+    </div>
+  `;
+  renderChatMsgs();
+}
+function renderChatMsgs(){
+  const host = document.getElementById('chatMsgs'); if(!host) return;
+  host.innerHTML = DB.aiChat.map(m=>`<div class="msg ${m.role}">${escapeHtml(m.text)}</div>`).join('');
+  host.scrollTop = host.scrollHeight;
+}
+function sendAIQuick(text){ document.getElementById('chatInput').value=text; sendAIMessage(); }
+function sendAIMessage(){
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim(); if(!text) return;
+  DB.aiChat.push({role:'user', text});
+  const reply = aiRespond(text);
+  DB.aiChat.push({role:'bot', text:reply});
+  saveDB(); input.value=''; renderChatMsgs();
+}
+
+/* ---------------------- SETTINGS ---------------------- */
+function renderSettingsPage(host){
+  host.innerHTML = `
+    <div class="page-head"><div><h1>تنظیمات سامانه</h1><p>مدیریت ظاهر، پشتیبان‌گیری و اطلاعات دفتر</p></div></div>
+    <div class="grid cols-2">
+      <div class="card pad-lg">
+        <div class="section-title">ظاهر برنامه</div>
+        <div class="section-sub">تنظیم حالت نمایش تیره یا روشن</div>
+        <div class="list-row">
+          <div class="list-ic badge info" style="border-radius:10px;">${icon('settings')}</div>
+          <div style="flex:1;">حالت شب (تیره)</div>
+          <div class="switch ${SETTINGS.theme==='dark'?'on':''}" id="themeSwitch" onclick="toggleTheme()"><i></i></div>
+        </div>
+        <div class="divider"></div>
+        <div class="section-title">اطلاعات دفتر</div>
+        <div class="field mt14"><label>نام فرمانداری</label><input id="setOfficeName" value="${escapeHtml(SETTINGS.officeName||'')}"></div>
+        <div class="field"><label>عنوان مدیر سامانه</label><input id="setManagerName" value="${escapeHtml(SETTINGS.managerName||'')}"></div>
+        <button class="btn primary mt14" onclick="saveOfficeSettings()">${icon('save')} ذخیره تنظیمات</button>
+      </div>
+      <div class="card pad-lg">
+        <div class="section-title">پشتیبان‌گیری و بازیابی</div>
+        <div class="section-sub">تمام اطلاعات به‌صورت محلی (LocalStorage) روی همین مرورگر ذخیره می‌شود</div>
+        <div class="list-clean">
+          <div class="list-row"><div class="list-ic badge success" style="border-radius:10px;">${icon('download')}</div><div style="flex:1;">دانلود پشتیبان کامل (JSON)</div><button class="btn sm" onclick="exportAllJSON()">دانلود</button></div>
+          <div class="list-row"><div class="list-ic badge warning" style="border-radius:10px;">${icon('upload')}</div><div style="flex:1;">بازیابی از فایل پشتیبان JSON</div><button class="btn sm" onclick="triggerImport()">انتخاب فایل</button></div>
+          <div class="list-row"><div class="list-ic badge info" style="border-radius:10px;">${icon('download')}</div><div style="flex:1;">خروجی اکسل تمام ماژول‌ها (CSV)</div><button class="btn sm" onclick="exportAllCSVZipLike()">دانلود همه</button></div>
+        </div>
+        <div class="divider"></div>
+        <div class="section-title" style="color:var(--danger);">منطقه خطر</div>
+        <div class="list-row"><div style="flex:1;" class="text-dim">پاک‌سازی کامل اطلاعات و بازگشت به حالت اولیه</div><button class="btn danger sm" onclick="resetAllData()">${icon('trash')} پاک‌سازی</button></div>
+      </div>
+    </div>
+    <div class="card pad-lg mt20">
+      <div class="section-title">درباره سامانه</div>
+      <p class="text-dim mt8" style="line-height:2; font-size:12.8px;">سامانه مدیریت هوشمند فرمانداری یک پلتفرم یکپارچه برای مدیریت جلسات، مصوبات، مکاتبات، پروژه‌های عمرانی، بازدیدهای میدانی، خدمات شهروندی، سرمایه‌گذاری و مدیریت بحران است. تمامی اطلاعات به‌صورت محلی و آفلاین در مرورگر شما ذخیره می‌شود و هیچ داده‌ای به سرور خارجی ارسال نمی‌گردد.</p>
+    </div>
+  `;
+}
+function saveOfficeSettings(){
+  SETTINGS.officeName = document.getElementById('setOfficeName').value;
+  SETTINGS.managerName = document.getElementById('setManagerName').value;
+  saveSettings();
+  document.querySelector('.brand-text span').textContent = SETTINGS.officeName;
+  document.querySelector('.profile-chip .prole').textContent = SETTINGS.managerName;
+  toast('تنظیمات ذخیره شد','success');
+}
+function resetAllData(){
+  if(!confirm('آیا از پاک‌سازی کامل اطلاعات مطمئن هستید؟ این عملیات غیرقابل بازگشت است.')) return;
+  DB = seedData(); saveDB();
+  toast('اطلاعات به حالت اولیه بازگشت','warning');
+  renderPage(currentPage);
+  refreshNotifBadges();
+}
+
+/* ---------------------- THEME ---------------------- */
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', SETTINGS.theme);
+  const isDark = SETTINGS.theme==='dark';
+  document.getElementById('themeIcon').innerHTML = isDark
+    ? '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'
+    : '<path d="M12 3v1M12 20v1M4.2 4.2l.7.7M19 19l.7.7M3 12h1M20 12h1M4.2 19.8l.7-.7M19 5l.7-.7"/><circle cx="12" cy="12" r="4.3"/>';
+  const sw = document.getElementById('themeSwitch'); if(sw) sw.classList.toggle('on', isDark);
+}
+function toggleTheme(){
+  SETTINGS.theme = SETTINGS.theme==='dark' ? 'light' : 'dark';
+  saveSettings(); applyTheme();
+}
+
+/* ---------------------- MODAL / NOTIF DROPDOWN ---------------------- */
+function openModal(){ document.getElementById('modalOverlay').classList.add('open'); }
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); }
+document.getElementById('modalOverlay').addEventListener('click', e=>{ if(e.target.id==='modalOverlay') closeModal(); });
+
+function refreshNotifBadges(){
+  const alerts = computeAlerts();
+  const bell = document.getElementById('bellDot');
+  const navBadge = document.getElementById('navNotifBadge');
+  const citizenBadge = document.getElementById('navCitizenBadge');
+  bell.style.display = alerts.length ? 'block' : 'none';
+  if(navBadge){ navBadge.style.display = alerts.length? 'inline-block':'none'; navBadge.textContent = faNum(alerts.length); }
+  const openCitizen = DB.citizenRequests.filter(c=>!['حل شده','رد شده'].includes(c.status)).length;
+  if(citizenBadge){ citizenBadge.style.display = openCitizen? 'inline-block':'none'; citizenBadge.textContent = faNum(openCitizen); }
+
+  const list = document.getElementById('notifList');
+  const items = allNotifications().slice(0,8);
+  document.getElementById('notifCount').textContent = faNum(items.length);
+  list.innerHTML = items.length ? items.map(n=>`
+    <div class="notif-item">
+      <div class="notif-ic badge ${n.kind}" style="border-radius:9px;">${icon(n.kind==='danger'?'alert':n.kind==='warning'?'alert':'bell')}</div>
+      <div><div class="n-title">${escapeHtml(n.title)}</div><div>${escapeHtml(n.message||'')}</div><div class="n-time">${n.auto?'خودکار':'دستی'}</div></div>
+    </div>
+  `).join('') : `<div class="empty-state" style="padding:24px;">اعلانی وجود ندارد</div>`;
+}
+document.getElementById('btnBell').addEventListener('click', (e)=>{
+  e.stopPropagation();
+  document.getElementById('notifDropdown').classList.toggle('open');
+});
+document.addEventListener('click', ()=> document.getElementById('notifDropdown').classList.remove('open'));
+
+/* ---------------------- SEARCH / THEME / HAMBURGER ---------------------- */
+document.getElementById('globalSearch').addEventListener('input', (e)=>{
+  searchQuery = e.target.value;
+  if(MODULES[currentPage]) renderModuleTable(currentPage);
+});
+document.getElementById('btnTheme').addEventListener('click', toggleTheme);
+document.getElementById('btnHamburger').addEventListener('click', ()=> document.getElementById('sidebar').classList.toggle('open'));
+
+/* ---------------------- CLOCK ---------------------- */
+function tickClock(){
+  const now = new Date();
+  const hh=String(now.getHours()).padStart(2,'0'), mm=String(now.getMinutes()).padStart(2,'0'), ss=String(now.getSeconds()).padStart(2,'0');
+  const str = faNum(hh)+':'+faNum(mm)+':'+faNum(ss);
+  const mini = document.getElementById('clockMini'); if(mini) mini.textContent = faNum(hh)+':'+faNum(mm);
+  const big = document.getElementById('bigClock'); if(big) big.textContent = str;
+}
+setInterval(tickClock, 1000);
+
+/* ---------------------- KEYBOARD SHORTCUTS ---------------------- */
+document.addEventListener('keydown', (e)=>{
+  if(e.key==='Escape') closeModal();
+  if((e.ctrlKey||e.metaKey) && e.key==='k'){ e.preventDefault(); document.getElementById('globalSearch').focus(); }
+});
+
+/* ---------------------- INIT ---------------------- */
+function init(){
+  loadDB();
+  loadSettings();
+  applyTheme();
+  buildSidebar();
+  setActiveNav();
+  renderPage(currentPage);
+  refreshNotifBadges();
+  tickClock();
+  document.querySelector('.brand-text span').textContent = SETTINGS.officeName || 'پلتفرم مدیریت هوشمند شهر';
+  document.querySelector('.profile-chip .prole').textContent = SETTINGS.managerName || 'مدیر ارشد سامانه';
+}
+init();
+</script>
+</body>
+</html>
