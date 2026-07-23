@@ -206,12 +206,28 @@ a{color:inherit;}
 .badge.info{background:rgba(38,92,158,.13); color:var(--info);}
 .badge.neutral{background:var(--surface-2); color:var(--text-dim);}
 .badge::before{content:''; width:6px; height:6px; border-radius:50%; background:currentColor;}
+select.status-select{
+  appearance:none; -webkit-appearance:none; -moz-appearance:none; border:1px solid transparent;
+  padding:5px 10px; border-radius:20px; font-size:11px; font-weight:700; cursor:pointer; font-family:inherit;
+}
+select.status-select:hover{border-color:var(--border-strong);}
+select.status-select.success{background:rgba(24,122,76,.13); color:var(--success);}
+select.status-select.danger{background:rgba(179,51,39,.13); color:var(--danger);}
+select.status-select.warning{background:rgba(178,106,8,.14); color:var(--warning);}
+select.status-select.info{background:rgba(38,92,158,.13); color:var(--info);}
+select.status-select.neutral{background:var(--surface-2); color:var(--text-dim);}
 
 .pill{padding:6px 12px; font-size:11.5px; font-weight:700; border-radius:20px; border:1px solid var(--border); background:var(--surface-solid); color:var(--text-dim); cursor:pointer; transition:.15s;}
 .pill.active{background:var(--text); color:var(--bg); border-color:var(--text);}
 .filter-bar{display:flex; flex-wrap:wrap; gap:18px; margin-bottom:16px; align-items:center;}
 .filter-group{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
 .filter-label{font-size:11.5px; font-weight:800; color:var(--text-dim); margin-left:2px;}
+.daterange-group{position:relative;}
+.daterange-box{
+  position:absolute; top:36px; right:0; z-index:50; background:var(--surface-solid); border:1px solid var(--border-strong);
+  border-radius:14px; padding:14px; box-shadow:var(--shadow-lg); display:flex; flex-direction:column; gap:10px; width:230px;
+  animation:pop .18s var(--ease);
+}
 
 .table-wrap{overflow-x:auto; border-radius:var(--radius-md); border:1px solid var(--border);}
 table{width:100%; border-collapse:collapse; font-size:13px; min-width:640px;}
@@ -257,6 +273,7 @@ td.actions{display:flex; gap:6px; justify-content:flex-end;}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary-2); box-shadow:0 0 0 3px rgba(47,150,179,.15);}
 .field textarea{resize:vertical; min-height:70px;}
 .field-row{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.form-hint{font-size:11px; color:var(--text-faint); margin-top:2px;}
 @media (max-width:520px){.field-row{grid-template-columns:1fr;}}
 
 .jdate-picker{display:flex; gap:6px; align-items:center;}
@@ -279,6 +296,37 @@ td.actions{display:flex; gap:6px; justify-content:flex-end;}
 .issue-card .meta-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:9px; align-items:center;}
 .issue-card b{font-size:13px;}
 .issue-card p{font-size:12.3px; color:var(--text-dim); margin-top:4px; line-height:1.7;}
+@keyframes issuePop{0%{transform:scale(.97); background:rgba(47,150,179,.18);} 100%{transform:scale(1);}}
+.issue-card-new{animation:issuePop .5s var(--ease);}
+
+.meeting-info-card{background:var(--surface-2); border:1px solid var(--border); border-radius:16px; padding:16px;}
+.mi-row{display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap;}
+.mi-row + .mi-row{margin-top:14px;}
+.mi-item{display:flex; gap:10px; align-items:center;}
+.mi-ic{width:34px; height:34px; border-radius:10px; background:var(--surface-solid); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; flex:none;}
+.mi-ic svg{width:15px; height:15px; color:var(--primary-2);}
+.mi-label{display:block; font-size:10.8px; color:var(--text-faint); margin-bottom:2px;}
+.mi-item b{font-size:13px; font-weight:700;}
+.mi-agenda{margin-top:14px; padding-top:14px; border-top:1px solid var(--border);}
+.mi-agenda p{font-size:12.6px; margin-top:5px; line-height:1.85; color:var(--text-dim);}
+
+.quick-capture-card{
+  margin-top:16px; border-radius:18px; padding:16px;
+  background:linear-gradient(180deg, rgba(47,150,179,.09), rgba(47,150,179,.02));
+  border:1px solid rgba(47,150,179,.28);
+}
+.qc-head{display:flex; gap:12px; align-items:flex-start; margin-bottom:12px;}
+.qc-ic{width:38px; height:38px; border-radius:11px; background:var(--primary-2); color:#fff; display:flex; align-items:center; justify-content:center; flex:none;}
+.qc-ic svg{width:18px; height:18px;}
+.qc-title{font-size:13.5px; font-weight:800;}
+.qc-sub{font-size:11.5px; color:var(--text-dim); margin-top:2px; line-height:1.7;}
+.qc-body{display:flex; flex-direction:column; gap:9px;}
+.qc-input{padding:11px 13px; border-radius:11px; border:1px solid var(--border); background:var(--surface-solid); color:var(--text); font-size:13px; font-family:inherit; outline:none; transition:.15s; width:100%;}
+.qc-input:focus{border-color:var(--primary-2); box-shadow:0 0 0 3px rgba(47,150,179,.15);}
+textarea.qc-input{resize:vertical; min-height:52px;}
+.qc-row3{display:grid; grid-template-columns:1.3fr 1fr auto; gap:9px; align-items:center;}
+@media(max-width:640px){.qc-row3{grid-template-columns:1fr;}}
+.qc-row3 .btn{white-space:nowrap; justify-content:center;}
 
 .toast-stack{position:fixed; bottom:22px; left:22px; z-index:200; display:flex; flex-direction:column; gap:10px;}
 .toast{
@@ -334,6 +382,28 @@ td.actions{display:flex; gap:6px; justify-content:flex-end;}
 .switch.on{background:var(--primary);}
 .switch.on i{right:23px; background:#fff;}
 
+@media print{
+  .sidebar, .topbar, .head-actions, .filter-bar, .toast-stack, .overlay, .fab-btn{ display:none !important; }
+  body{ background:#fff !important; color:#000 !important; }
+  .content{ padding:0; max-width:100%; }
+  .card{ box-shadow:none !important; border:1px solid #ccc !important; background:#fff !important; backdrop-filter:none !important; break-inside:avoid; }
+  .badge, .tag{ border:1px solid #999 !important; }
+}
+.fab-btn{
+  position:fixed; bottom:26px; left:22px; z-index:90; width:54px; height:54px; border-radius:50%;
+  background:linear-gradient(135deg,var(--accent-2),var(--accent)); color:#221a04; border:none; box-shadow:var(--shadow-lg);
+  display:flex; align-items:center; justify-content:center; cursor:pointer; transition:.2s var(--ease);
+}
+.fab-btn:hover{ transform:scale(1.06) translateY(-2px); }
+.fab-btn svg{ width:24px; height:24px; }
+.fab-menu{
+  position:fixed; bottom:92px; left:22px; z-index:90; background:var(--surface-solid); border:1px solid var(--border-strong);
+  border-radius:16px; box-shadow:var(--shadow-lg); padding:8px; display:none; flex-direction:column; gap:2px; min-width:200px;
+}
+.fab-menu.open{display:flex; animation:pop .18s var(--ease);}
+.fab-menu button{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; border:none; background:none; text-align:right; font-size:12.5px; font-weight:600; color:var(--text);}
+.fab-menu button:hover{background:var(--surface-2);}
+.fab-menu button svg{width:16px; height:16px; color:var(--primary-2);}
 @media(max-width:980px){
   .sidebar{position:fixed; right:0; transform:translateX(100%); box-shadow:var(--shadow-lg);}
   .sidebar.open{transform:translateX(0);}
@@ -389,6 +459,11 @@ td.actions{display:flex; gap:6px; justify-content:flex-end;}
 
 <div class="toast-stack" id="toastStack"></div>
 
+<button class="fab-btn" id="fabBtn" title="افزودن سریع">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+<div class="fab-menu" id="fabMenu"></div>
+
 <input type="file" id="importFileInput" accept="application/json" style="display:none">
 
 <script>
@@ -434,6 +509,7 @@ const ICONS = {
   eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
   arrowBack:'<path d="M19 12H5M11 18l-6-6 6-6"/>',
   building:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 8h1m4 0h1m-6 4h1m4 0h1m-6 4h1m4 0h1M9 21v-3h6v3"/>',
+  home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/>',
   inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.4 5h13.2l3.4 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
 };
 function icon(name,cls=''){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="${cls}">${ICONS[name]||ICONS.dashboard}</svg>`;}
@@ -617,6 +693,18 @@ function nextReferralStatus(cur){
   if(idx>=0 && idx<REFERRAL_STATUS_FLOW.length-1) return REFERRAL_STATUS_FLOW[idx+1];
   return cur;
 }
+function deptContactInfo(name){
+  const d = (DB.departments||[]).find(x=>x.name===name);
+  if(!d || (!d.headName && !d.phone)) return 'اطلاعات تماس این اداره هنوز در فهرست ادارات ثبت نشده';
+  return (d.headName?('مسئول: '+d.headName):'') + (d.headName && d.phone?' — ':'') + (d.phone?('تلفن: '+d.phone):'');
+}
+function departmentFieldHTML(selected){
+  const sel = selected || DEPARTMENTS[0];
+  return `<div class="field"><label>ارجاع به اداره</label>
+    <select data-key="department" onchange="document.getElementById('deptContactHint').textContent = deptContactInfo(this.value)">${DEPARTMENTS.map(d=>`<option ${d===sel?'selected':''}>${d}</option>`).join('')}</select>
+    <div class="form-hint" id="deptContactHint">${escapeHtml(deptContactInfo(sel))}</div>
+  </div>`;
+}
 
 /* ---------------------- DATA STORE ---------------------- */
 const STORAGE_KEY='gms_governorate_data_v2';
@@ -713,7 +801,23 @@ function seedData(){
     {role:'bot',text:'سلام، من دستیار هوشمند فرمانداری هستم. می‌توانید درباره جلسات، مصوبات، پروژه‌ها، ارجاعات فرمانیار یا درخواست‌های شهروندی سوال کنید.'}
   ];
 
-  return {meetings,resolutions,correspondence,projects,visits,citizenRequests,appointments,investments,crises,referrals,notifications,aiChat};
+  const villages=[
+    {id:uid(),name:'روستای سفیدآب',district:'بخش شمالی',dehyar:'رمضان اکبری',population:1240,mainIssue:'قطعی مکرر آب شرب در فصل تابستان',status:'نیازمند رسیدگی',createdAt:ct()},
+    {id:uid(),name:'روستای بالادست',district:'بخش شمالی',dehyar:'حسین قاسمی',population:860,mainIssue:'نیاز به تعمیر سقف مدرسه',status:'نیازمند رسیدگی',createdAt:ct()},
+    {id:uid(),name:'روستای نصرآباد',district:'بخش جنوبی',dehyar:'فاطمه محمدی',population:2100,mainIssue:'',status:'پایدار',createdAt:ct()},
+    {id:uid(),name:'دهستان مرکزی',district:'مرکزی',dehyar:'—',population:8600,mainIssue:'',status:'پایدار',createdAt:ct()},
+  ];
+
+  const departments=[
+    {id:uid(),name:'آب و فاضلاب روستایی',headName:'مهندس کریمی',phone:'041-3311xxxx',email:'water@example.gov.ir',notes:'',createdAt:ct()},
+    {id:uid(),name:'آموزش و پرورش',headName:'دکتر رستمی',phone:'041-3322xxxx',email:'education@example.gov.ir',notes:'',createdAt:ct()},
+    {id:uid(),name:'برق منطقه‌ای',headName:'مهندس صادقی',phone:'041-3333xxxx',email:'power@example.gov.ir',notes:'',createdAt:ct()},
+    {id:uid(),name:'راه و شهرسازی',headName:'مهندس نوروزی',phone:'041-3344xxxx',email:'roads@example.gov.ir',notes:'',createdAt:ct()},
+    {id:uid(),name:'بهداشت و درمان',headName:'دکتر حیدری',phone:'041-3355xxxx',email:'health@example.gov.ir',notes:'',createdAt:ct()},
+    {id:uid(),name:'جهاد کشاورزی',headName:'مهندس یوسفی',phone:'041-3366xxxx',email:'agri@example.gov.ir',notes:'',createdAt:ct()},
+  ];
+
+  return {meetings,resolutions,correspondence,projects,visits,citizenRequests,appointments,investments,crises,referrals,notifications,aiChat,villages,departments};
 }
 
 let DB = null;
@@ -722,7 +826,11 @@ function loadDB(){
     const raw = localStorage.getItem(STORAGE_KEY);
     DB = raw ? JSON.parse(raw) : seedData();
     if(!raw) saveDB();
-    if(!DB.referrals) DB.referrals=[];
+    let migrated = false;
+    if(!DB.referrals){ DB.referrals=[]; migrated=true; }
+    if(!DB.villages){ DB.villages = seedData().villages; migrated=true; }
+    if(!DB.departments){ DB.departments = seedData().departments; migrated=true; }
+    if(migrated) saveDB();
   }catch(e){ DB = seedData(); saveDB(); }
 }
 function saveDB(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); }
@@ -740,7 +848,7 @@ function sortedByNewest(arr){ return [...(arr||[])].sort((a,b)=>(b.createdAt||0)
 
 /* ---------------------- MODULE CONFIG ---------------------- */
 const MODULES = {
-  meetings:{ label:'مدیریت جلسات', icon:'users', single:'جلسه', color:'info',
+  meetings:{ label:'مدیریت جلسات', icon:'users', single:'جلسه', color:'info', dateFilterKey:'date',
     columns:[['title','عنوان'],['date','تاریخ'],['time','ساعت'],['location','مکان'],['priority','اولویت'],['status','وضعیت']],
     filterFields:['status','priority'],
     fields:[
@@ -753,7 +861,7 @@ const MODULES = {
       {key:'priority',label:'اولویت',type:'select',options:['بالا','متوسط','پایین']},
       {key:'status',label:'وضعیت',type:'select',options:['برنامه‌ریزی شده','برگزار شد','لغو شد']},
     ]},
-  resolutions:{ label:'مدیریت مصوبات', icon:'check', single:'مصوبه', color:'success',
+  resolutions:{ label:'مدیریت مصوبات', icon:'check', single:'مصوبه', color:'success', dateFilterKey:'dueDate',
     columns:[['title','عنوان مصوبه'],['assignedTo','واحد مسئول'],['dueDate','مهلت'],['progress','پیشرفت'],['priority','اولویت'],['status','وضعیت']],
     filterFields:['status','priority'],
     fields:[
@@ -765,7 +873,7 @@ const MODULES = {
       {key:'status',label:'وضعیت گردش کار',type:'select',options:['ایجاد شده','ارجاع شده','در حال اجرا','در انتظار','تکمیل شده','تایید شده','بایگانی شده']},
       {key:'description',label:'توضیحات',type:'textarea'},
     ]},
-  correspondence:{ label:'مکاتبات اداری', icon:'mail', single:'مکاتبه', color:'info',
+  correspondence:{ label:'مکاتبات اداری', icon:'mail', single:'مکاتبه', color:'info', dateFilterKey:'date',
     columns:[['refNumber','شماره نامه'],['type','نوع'],['subject','موضوع'],['party','طرف مکاتبه'],['date','تاریخ'],['status','وضعیت']],
     filterFields:['type','status'],
     fields:[
@@ -777,7 +885,7 @@ const MODULES = {
       {key:'priority',label:'اولویت',type:'select',options:['بالا','متوسط','پایین']},
       {key:'status',label:'وضعیت',type:'select',options:['در جریان','ارجاع شده','بایگانی شده']},
     ]},
-  projects:{ label:'پروژه‌های عمرانی', icon:'briefcase', single:'پروژه', color:'warning',
+  projects:{ label:'پروژه‌های عمرانی', icon:'briefcase', single:'پروژه', color:'warning', dateFilterKey:'startDate',
     columns:[['name','نام پروژه'],['contractor','پیمانکار'],['budget','بودجه (میلیون ریال)'],['progress','پیشرفت'],['risk','ریسک'],['status','وضعیت']],
     filterFields:['status','risk'],
     fields:[
@@ -791,7 +899,7 @@ const MODULES = {
       {key:'risk',label:'سطح ریسک',type:'select',options:['کم','متوسط','بالا']},
       {key:'status',label:'وضعیت',type:'select',options:['در حال اجرا','متوقف','تکمیل شده','در خطر']},
     ]},
-  visits:{ label:'بازدیدهای میدانی', icon:'pin', single:'بازدید', color:'info',
+  visits:{ label:'بازدیدهای میدانی', icon:'pin', single:'بازدید', color:'info', dateFilterKey:'date',
     columns:[['title','عنوان بازدید'],['location','مکان'],['org','سازمان مسئول'],['date','تاریخ'],['status','وضعیت']],
     filterFields:['status'],
     fields:[
@@ -803,7 +911,7 @@ const MODULES = {
       {key:'findings',label:'مشاهدات و مسائل',type:'textarea'},
       {key:'status',label:'وضعیت',type:'select',options:['برنامه‌ریزی شده','انجام شده']},
     ]},
-  citizenRequests:{ label:'پرتال شهروندی', icon:'chatround', single:'درخواست', color:'danger',
+  citizenRequests:{ label:'پرتال شهروندی', icon:'chatround', single:'درخواست', color:'danger', dateFilterKey:'date',
     columns:[['trackingCode','کد رهگیری'],['citizenName','نام شهروند'],['type','نوع'],['location','محل'],['date','تاریخ'],['status','وضعیت']],
     filterFields:['type','status'],
     fields:[
@@ -813,7 +921,7 @@ const MODULES = {
       {key:'description',label:'شرح درخواست',type:'textarea'},
       {key:'status',label:'وضعیت پیگیری',type:'select',options:['ثبت شده','در حال بررسی','ارجاع شده','حل شده','رد شده']},
     ]},
-  appointments:{ label:'نوبت‌دهی مردمی', icon:'clock', single:'نوبت', color:'info',
+  appointments:{ label:'نوبت‌دهی مردمی', icon:'clock', single:'نوبت', color:'info', dateFilterKey:'requestedDate',
     columns:[['citizenName','نام شهروند'],['subject','موضوع'],['requestedDate','تاریخ درخواستی'],['priority','اولویت'],['status','وضعیت']],
     filterFields:['status','priority'],
     fields:[
@@ -835,7 +943,7 @@ const MODULES = {
       {key:'progress',label:'درصد پیشرفت پرونده',type:'number'},
       {key:'status',label:'وضعیت کلی',type:'select',options:['در حال اجرا','تکمیل شده','متوقف']},
     ]},
-  crises:{ label:'مدیریت بحران', icon:'alert', single:'رخداد بحران', color:'danger',
+  crises:{ label:'مدیریت بحران', icon:'alert', single:'رخداد بحران', color:'danger', dateFilterKey:'date',
     columns:[['type','نوع بحران'],['location','محل'],['severity','شدت'],['teamsAssigned','تیم اعزامی'],['status','وضعیت']],
     filterFields:['type','status'],
     fields:[
@@ -845,6 +953,27 @@ const MODULES = {
       {key:'teamsAssigned',label:'تیم‌های اعزامی',type:'text'},
       {key:'date',label:'تاریخ',type:'jdate'},
       {key:'status',label:'وضعیت',type:'select',options:['فعال','تحت کنترل','برطرف شده']},
+    ]},
+  villages:{ label:'روستاها و دهستان‌ها', icon:'home', single:'روستا', color:'success',
+    columns:[['name','نام روستا/دهستان'],['district','بخش'],['dehyar','دهیار'],['population','جمعیت'],['mainIssue','مهم‌ترین مسئله فعلی'],['status','وضعیت']],
+    filterFields:['status','district'],
+    fields:[
+      {key:'name',label:'نام روستا / دهستان',type:'text',required:true},
+      {key:'district',label:'بخش',type:'select',options:['مرکزی','بخش شمالی','بخش جنوبی','بخش شرقی','بخش غربی']},
+      {key:'dehyar',label:'نام دهیار / شورای اسلامی',type:'text'},
+      {key:'population',label:'جمعیت تقریبی',type:'number'},
+      {key:'mainIssue',label:'مهم‌ترین مسئله فعلی',type:'textarea'},
+      {key:'status',label:'وضعیت کلی',type:'select',options:['پایدار','نیازمند رسیدگی','بحرانی']},
+    ]},
+  departments:{ label:'فهرست ادارات و ارتباطات', icon:'building', single:'اداره', color:'info',
+    columns:[['name','نام اداره'],['headName','مسئول / رئیس اداره'],['phone','تلفن تماس'],['email','ایمیل']],
+    filterFields:[],
+    fields:[
+      {key:'name',label:'نام اداره',type:'select',options:DEPARTMENTS,required:true},
+      {key:'headName',label:'نام مسئول / رئیس اداره',type:'text'},
+      {key:'phone',label:'شماره تماس',type:'text'},
+      {key:'email',label:'ایمیل',type:'text'},
+      {key:'notes',label:'یادداشت',type:'textarea'},
     ]},
 };
 
@@ -863,6 +992,10 @@ const NAV = [
     {key:'correspondence', label:'مکاتبات', icon:'mail'},
     {key:'projects', label:'پروژه‌ها', icon:'briefcase'},
     {key:'visits', label:'بازدید میدانی', icon:'pin'},
+    {key:'departments', label:'فهرست ادارات و تماس', icon:'building'},
+  ]},
+  {group:'امور روستایی و دهستان‌ها', items:[
+    {key:'villages', label:'روستاها و دهستان‌ها', icon:'home'},
   ]},
   {group:'خدمات شهروندی', items:[
     {key:'citizenRequests', label:'پرتال شهروندی', icon:'chatround'},
@@ -1188,6 +1321,7 @@ function renderDashboard(){
     </div>
     <div class="head-actions">
       <button class="btn" onclick="goTo('cartable')">${icon('inbox')}کارتابل من</button>
+      <button class="btn" onclick="printReport()">${icon('download')} چاپ گزارش روزانه</button>
       <button class="btn" onclick="goTo('ai')">${icon('cpu')}خلاصه هوشمند امروز</button>
       <button class="btn primary" onclick="openCreateModal('meetings')">${icon('plus')}جلسه جدید</button>
     </div>
@@ -1270,10 +1404,17 @@ function renderDashboard(){
 /* ---------------------- GENERIC MODULE (TABLE + CRUD + FILTERS) ---------------------- */
 let editingContext = null;
 
+const RESERVED_FILTER_KEYS = ['dateFrom','dateTo','rangeOn'];
 function applyModuleFilters(moduleKey, items){
   const filt = moduleFilters[moduleKey] || {};
   let out = items;
-  Object.entries(filt).forEach(([k,v])=>{ if(v) out = out.filter(it=>it[k]===v); });
+  Object.entries(filt).forEach(([k,v])=>{ if(v && !RESERVED_FILTER_KEYS.includes(k)) out = out.filter(it=>it[k]===v); });
+  const cfg = MODULES[moduleKey];
+  if(filt.rangeOn && cfg && cfg.dateFilterKey){
+    const dk = cfg.dateFilterKey;
+    if(filt.dateFrom) out = out.filter(it=> it[dk] && it[dk] >= filt.dateFrom);
+    if(filt.dateTo) out = out.filter(it=> it[dk] && it[dk] <= filt.dateTo);
+  }
   if(searchQuery){
     const q=searchQuery.toLowerCase();
     out = out.filter(it=> Object.values(it).some(v=> String(v??'').toLowerCase().includes(q)));
@@ -1285,12 +1426,54 @@ function setModuleFilter(moduleKey, key, val){
   moduleFilters[moduleKey][key] = (moduleFilters[moduleKey][key]===val) ? null : val;
   renderModulePage(document.getElementById('contentHost'), moduleKey);
 }
+function toggleDateRangeUI(moduleKey){
+  moduleFilters[moduleKey] = moduleFilters[moduleKey]||{};
+  moduleFilters[moduleKey].rangeUIOpen = !moduleFilters[moduleKey].rangeUIOpen;
+  renderModulePage(document.getElementById('contentHost'), moduleKey);
+}
+function applyDateRange(moduleKey){
+  moduleFilters[moduleKey] = moduleFilters[moduleKey]||{};
+  moduleFilters[moduleKey].dateFrom = readJalaliPicker('rng_'+moduleKey+'_from');
+  moduleFilters[moduleKey].dateTo = readJalaliPicker('rng_'+moduleKey+'_to');
+  moduleFilters[moduleKey].rangeOn = true;
+  moduleFilters[moduleKey].rangeUIOpen = false;
+  renderModulePage(document.getElementById('contentHost'), moduleKey);
+}
+function clearDateRange(moduleKey){
+  moduleFilters[moduleKey] = moduleFilters[moduleKey]||{};
+  moduleFilters[moduleKey].rangeOn = false;
+  moduleFilters[moduleKey].dateFrom = null;
+  moduleFilters[moduleKey].dateTo = null;
+  renderModulePage(document.getElementById('contentHost'), moduleKey);
+}
+function renderDateRangeFilter(moduleKey){
+  const cfg = MODULES[moduleKey];
+  if(!cfg.dateFilterKey) return '';
+  const filt = moduleFilters[moduleKey] || {};
+  const fieldLabel = (cfg.fields.find(f=>f.key===cfg.dateFilterKey)||{}).label || 'تاریخ';
+  return `<div class="filter-group daterange-group">
+    <span class="filter-label">${fieldLabel}:</span>
+    <button class="pill ${filt.rangeOn?'active':''}" onclick="toggleDateRangeUI('${moduleKey}')">
+      ${filt.rangeOn? (fmtDate(filt.dateFrom)+' تا '+fmtDate(filt.dateTo)) : 'انتخاب بازه زمانی'}
+    </button>
+    ${filt.rangeOn?`<button class="pill" onclick="clearDateRange('${moduleKey}')">${icon('x')} حذف بازه</button>`:''}
+    ${filt.rangeUIOpen?`
+      <div class="daterange-box">
+        <div class="field"><label>از تاریخ</label>${jalaliPickerHTML('rng_'+moduleKey+'_from', filt.dateFrom)}</div>
+        <div class="field"><label>تا تاریخ</label>${jalaliPickerHTML('rng_'+moduleKey+'_to', filt.dateTo)}</div>
+        <button class="btn primary sm" onclick="applyDateRange('${moduleKey}')">${icon('filter')} اعمال فیلتر</button>
+      </div>
+    `:''}
+  </div>`;
+}
 function renderFilterBar(moduleKey){
   const cfg = MODULES[moduleKey];
-  if(!cfg.filterFields || !cfg.filterFields.length) return '';
+  const hasCategoryFilters = cfg.filterFields && cfg.filterFields.length;
+  const hasDateFilter = !!cfg.dateFilterKey;
+  if(!hasCategoryFilters && !hasDateFilter) return '';
   const filt = moduleFilters[moduleKey] || {};
   return `<div class="filter-bar">
-    ${cfg.filterFields.map(fk=>{
+    ${hasCategoryFilters ? cfg.filterFields.map(fk=>{
       const fieldCfg = cfg.fields.find(f=>f.key===fk);
       if(!fieldCfg || !fieldCfg.options) return '';
       return `<div class="filter-group">
@@ -1298,7 +1481,8 @@ function renderFilterBar(moduleKey){
         <button class="pill ${!filt[fk]?'active':''}" onclick="setModuleFilter('${moduleKey}','${fk}',null)">همه</button>
         ${fieldCfg.options.map(o=>`<button class="pill ${filt[fk]===o?'active':''}" onclick="setModuleFilter('${moduleKey}','${fk}','${o}')">${o}</button>`).join('')}
       </div>`;
-    }).join('')}
+    }).join('') : ''}
+    ${hasDateFilter ? renderDateRangeFilter(moduleKey) : ''}
   </div>`;
 }
 function renderModulePage(host, moduleKey){
@@ -1335,7 +1519,13 @@ function renderModuleTable(moduleKey){
           <tr class="${isMeetings?'clickable-row':''}" ${isMeetings?`onclick="openMeetingDetail('${it.id}')"`:''}>
             ${cfg.columns.map(c=>{
               const val = it[c[0]];
-              if(c[0]==='status') return `<td><span class="badge ${statusClass(val)}">${escapeHtml(val||'—')}</span></td>`;
+              if(c[0]==='status'){
+                const fieldCfg = cfg.fields.find(f=>f.key==='status');
+                if(fieldCfg && fieldCfg.options){
+                  return `<td onclick="event.stopPropagation()"><select class="status-select ${statusClass(val)}" onchange="quickSetStatus('${moduleKey}','${it.id}',this.value); this.className='status-select '+statusClass(this.value)" title="تغییر سریع وضعیت">${fieldCfg.options.map(o=>`<option ${o===val?'selected':''}>${o}</option>`).join('')}</select></td>`;
+                }
+                return `<td><span class="badge ${statusClass(val)}">${escapeHtml(val||'—')}</span></td>`;
+              }
               if(c[0]==='priority') return `<td><span class="badge ${priorityColor(val)}">${escapeHtml(val||'—')}</span></td>`;
               if(c[0]==='risk') return `<td><span class="badge ${priorityColor(val==='بالا'?'بالا':val==='متوسط'?'متوسط':'پایین')}">${escapeHtml(val||'—')}</span></td>`;
               if(c[0]==='progress') return `<td style="min-width:120px;"><div class="progress-track"><div class="progress-fill" style="width:${val||0}%"></div></div><div class="text-dim" style="font-size:10.5px; margin-top:3px;">${faNum(val||0)}٪</div></td>`;
@@ -1345,7 +1535,7 @@ function renderModuleTable(moduleKey){
               return `<td>${escapeHtml(val||'—')}</td>`;
             }).join('')}
             <td class="actions" onclick="event.stopPropagation()">
-              ${isMeetings?`<button class="row-icon-btn" title="فرمانیار جلسه" onclick="openMeetingDetail('${it.id}')">${icon('ticket')}</button>`:''}
+              ${isMeetings?`<button class="row-icon-btn" title="کارتابل ارجاعات جلسه" onclick="openMeetingDetail('${it.id}')">${icon('ticket')}</button>`:''}
               <button class="row-icon-btn" title="ویرایش" onclick="openEditModal('${moduleKey}','${it.id}')">${icon('edit')}</button>
               <button class="row-icon-btn" title="حذف" onclick="deleteItem('${moduleKey}','${it.id}')">${icon('trash')}</button>
             </td>
@@ -1465,30 +1655,60 @@ function renderMeetingDetailModal(meetingId){
       <button class="modal-close" onclick="closeModal()">${icon('x')}</button>
     </div>
     <div class="modal-body">
-      <div class="card" style="background:var(--surface-2); border:1px solid var(--border);">
-        <div class="grid cols-2" style="gap:10px;">
-          <div><span class="text-dim" style="font-size:11.5px;">تاریخ و ساعت</span><div style="font-weight:700; font-size:13px;">${fmtDate(m.date)} — ${m.time||'—'}</div></div>
-          <div><span class="text-dim" style="font-size:11.5px;">مکان</span><div style="font-weight:700; font-size:13px;">${escapeHtml(m.location||'—')}</div></div>
-          <div><span class="text-dim" style="font-size:11.5px;">شرکت‌کنندگان</span><div style="font-weight:700; font-size:13px;">${escapeHtml(m.participants||'—')}</div></div>
-          <div><span class="text-dim" style="font-size:11.5px;">وضعیت جلسه</span><div><span class="badge ${statusClass(m.status)}">${m.status}</span></div></div>
+      <div class="meeting-info-card">
+        <div class="mi-row">
+          <div class="mi-item"><span class="mi-ic">${icon('calendar')}</span><div><span class="mi-label">تاریخ و ساعت</span><b>${fmtDate(m.date)} — ${m.time||'—'}</b></div></div>
+          <div class="mi-item"><span class="mi-ic">${icon('pin')}</span><div><span class="mi-label">مکان</span><b>${escapeHtml(m.location||'—')}</b></div></div>
         </div>
-        ${m.agenda?`<div class="divider"></div><span class="text-dim" style="font-size:11.5px;">دستور جلسه</span><p style="font-size:12.6px; margin-top:4px; line-height:1.8;">${escapeHtml(m.agenda)}</p>`:''}
+        <div class="mi-row">
+          <div class="mi-item" style="flex:1;"><span class="mi-ic">${icon('users')}</span><div><span class="mi-label">شرکت‌کنندگان</span><b>${escapeHtml(m.participants||'—')}</b></div></div>
+          <select class="status-select ${statusClass(m.status)}" style="align-self:center;" onchange="quickSetStatus('meetings','${m.id}',this.value); this.className='status-select '+statusClass(this.value)">
+            ${MODULES.meetings.fields.find(f=>f.key==='status').options.map(o=>`<option ${o===m.status?'selected':''}>${o}</option>`).join('')}
+          </select>
+        </div>
+        ${m.agenda?`<div class="mi-agenda"><span class="mi-label">دستور جلسه</span><p>${escapeHtml(m.agenda)}</p></div>`:''}
       </div>
+
+      <div class="quick-capture-card">
+        <div class="qc-head">
+          <div class="qc-ic">${icon('ticket')}</div>
+          <div>
+            <div class="qc-title">ثبت سریع صحبت‌های جلسه</div>
+            <div class="qc-sub">هر بار یک نفر صحبت کرد، مشکلش را همین‌جا بنویسید و «افزودن» بزنید — فرم برای نفر بعدی خودکار آماده می‌شود</div>
+          </div>
+        </div>
+        <div class="qc-body">
+          <input id="qcRaisedBy" class="qc-input" type="text" placeholder="این صحبت از طرف کیست؟ (مثلاً: دهیار روستای X)"
+            onkeydown="if(event.key==='Enter'){event.preventDefault(); document.getElementById('qcIssueText').focus();}">
+          <textarea id="qcIssueText" class="qc-input" placeholder="مشکل یا درخواست ایشان را دقیقاً همین‌جا یادداشت کنید..." rows="2"
+            onkeydown="if(event.ctrlKey && event.key==='Enter'){event.preventDefault(); quickCaptureIssue('${meetingId}');}"></textarea>
+          <div class="qc-row3">
+            <select id="qcDepartment" class="qc-input" onchange="document.getElementById('qcDeptHint').textContent = deptContactInfo(this.value)">
+              ${DEPARTMENTS.map(d=>`<option>${d}</option>`).join('')}
+            </select>
+            <select id="qcPriority" class="qc-input"><option>بالا</option><option selected>متوسط</option><option>پایین</option></select>
+            <button class="btn primary" onclick="quickCaptureIssue('${meetingId}')">${icon('plus')} افزودن و ادامه</button>
+          </div>
+          <div class="form-hint" id="qcDeptHint">${escapeHtml(deptContactInfo(DEPARTMENTS[0]))}</div>
+        </div>
+      </div>
+
       <div class="flex-between mt14">
-        <div><div class="section-title" style="margin-bottom:0;">${icon('ticket')} فرمانیار — مسائل و درخواست‌های مطرح‌شده در جلسه</div><div class="section-sub">هر مشکلی که هر یک از حاضرین مطرح می‌کند را اینجا ثبت و ارجاع دهید</div></div>
-        <button class="btn primary sm" onclick="openAddIssueForm('${meetingId}')">${icon('plus')} ثبت مشکل جدید</button>
+        <div class="section-title" style="margin-bottom:0;">مسائل ثبت‌شده در این جلسه</div>
+        <span class="tag" id="meetingIssuesCount">${faNum(issues.length)} مورد</span>
       </div>
-      <div id="meetingIssuesList">
-        ${issues.length? issues.map(iss=>issueCardHTML(iss)).join('') : `<div class="empty-state" style="padding:26px;">${icon('ticket')}<br><b>هنوز موردی ثبت نشده</b>وقتی کسی در جلسه مشکلی مطرح کرد، همینجا ثبتش کنید</div>`}
+      <div id="meetingIssuesList" class="mt8">
+        ${issues.length? issues.map(iss=>issueCardHTML(iss)).join('') : `<div class="empty-state" id="meetingIssuesEmpty" style="padding:26px;">${icon('ticket')}<br><b>هنوز موردی ثبت نشده</b>وقتی کسی در جلسه مشکلی مطرح کرد، از فرم بالا اضافه کنید</div>`}
       </div>
     </div>
     <div class="modal-foot"><button class="btn ghost" onclick="closeModal()">بستن</button></div>
   `;
   openModal();
+  setTimeout(()=>document.getElementById('qcRaisedBy')?.focus(), 150);
 }
 function issueCardHTML(iss){
   return `
-  <div class="issue-card">
+  <div class="issue-card" id="issue-${iss.id}">
     <div class="flex-between">
       <b>${escapeHtml(iss.raisedBy||'ناشناس')}</b>
       <span class="badge ${statusClass(iss.status)}">${iss.status}</span>
@@ -1497,60 +1717,44 @@ function issueCardHTML(iss){
     <div class="meta-row">
       <span class="tag">${icon('building')} ${escapeHtml(iss.department)}</span>
       <span class="badge ${priorityColor(iss.priority)}">${iss.priority}</span>
-      ${iss.deadline?`<span class="tag">مهلت: ${fmtDate(iss.deadline)}</span>`:''}
+      ${iss.deadline?`<span class="tag">مهلت: ${fmtDate(iss.deadline)}</span>`:'<span class="tag">بدون مهلت</span>'}
       <button class="btn sm ghost" style="margin-inline-start:auto;" onclick="openReferralDetail('${iss.id}')">${icon('eye')} مشاهده روند</button>
     </div>
   </div>`;
 }
-function openAddIssueForm(meetingId){
-  modalBackStack.push(()=>renderMeetingDetailModal(meetingId));
+function quickCaptureIssue(meetingId){
   const m = DB.meetings.find(x=>x.id===meetingId);
-  const box = document.getElementById('modalBox');
-  box.className='modal';
-  box.innerHTML = `
-    <div class="modal-head">
-      <button class="modal-back" onclick="modalGoBack()">${icon('arrowBack')}</button>
-      <h3>ثبت مشکل جدید در جلسه</h3>
-      <button class="modal-close" onclick="closeModal()">${icon('x')}</button>
-    </div>
-    <div class="modal-body" id="issueFields">
-      <div class="field"><label>چه کسی این موضوع را مطرح کرد؟ *</label><input type="text" data-key="raisedBy" placeholder="مثلاً: دهیار روستای X یا رئیس اداره Y"></div>
-      <div class="field"><label>شرح مشکل / درخواست *</label><textarea data-key="issueText" placeholder="شرح دقیق موضوع مطرح‌شده..."></textarea></div>
-      <div class="field-row">
-        <div class="field"><label>ارجاع به اداره</label><select data-key="department">${DEPARTMENTS.map(d=>`<option>${d}</option>`).join('')}</select></div>
-        <div class="field"><label>اولویت</label><select data-key="priority"><option>بالا</option><option selected>متوسط</option><option>پایین</option></select></div>
-      </div>
-      <div class="field"><label>مهلت پیگیری</label>${jalaliPickerHTML('issueDeadline','')}</div>
-    </div>
-    <div class="modal-foot">
-      <button class="btn ghost" onclick="modalGoBack()">انصراف</button>
-      <button class="btn primary" onclick="saveNewIssue('${meetingId}')">${icon('save')} ثبت و ارجاع</button>
-    </div>
-  `;
-  openModal();
-}
-function saveNewIssue(meetingId){
-  const m = DB.meetings.find(x=>x.id===meetingId);
-  const raisedBy = document.querySelector('#issueFields [data-key="raisedBy"]').value.trim();
-  const issueText = document.querySelector('#issueFields [data-key="issueText"]').value.trim();
-  const department = document.querySelector('#issueFields [data-key="department"]').value;
-  const priority = document.querySelector('#issueFields [data-key="priority"]').value;
-  const deadline = readJalaliPicker('issueDeadline');
-  if(!raisedBy || !issueText){ toast('لطفاً نام فرد مطرح‌کننده و شرح مشکل را وارد کنید','danger'); return; }
+  const raisedBy = document.getElementById('qcRaisedBy').value.trim();
+  const issueText = document.getElementById('qcIssueText').value.trim();
+  const department = document.getElementById('qcDepartment').value;
+  const priority = document.getElementById('qcPriority').value;
+  if(!raisedBy || !issueText){ toast('نام فرد و شرح مشکل را وارد کنید','danger'); return; }
   const t = todayISO();
+  const deadlineDate = new Date(); deadlineDate.setDate(deadlineDate.getDate()+3);
+  const deadline = `${deadlineDate.getFullYear()}-${String(deadlineDate.getMonth()+1).padStart(2,'0')}-${String(deadlineDate.getDate()).padStart(2,'0')}`;
   const item = {
     id:uid(), sourceType:'meeting', meetingId, meetingTitle:m?m.title:'', raisedBy, issueText, department, priority,
     deadline, status:'ارجاع شده به اداره', createdAt:Date.now(),
     history:[
       {status:'ثبت شده', date:t, note:'مطرح‌شده در جلسه «'+(m?m.title:'')+'»'},
-      {status:'ارجاع شده به اداره', date:t, note:'ارجاع به اداره '+department+' جهت بررسی و اقدام'},
+      {status:'ارجاع شده به اداره', date:t, note:'ارجاع به اداره '+department+' جهت بررسی و اقدام (مهلت پیشنهادی: '+fmtDate(deadline)+')'},
     ]
   };
   DB.referrals.push(item);
   saveDB();
-  toast('مورد ثبت و به اداره مربوطه ارجاع شد','success');
   refreshNotifBadges();
-  renderMeetingDetailModal(meetingId);
+
+  const emptyState = document.getElementById('meetingIssuesEmpty');
+  if(emptyState) emptyState.remove();
+  document.getElementById('meetingIssuesList').insertAdjacentHTML('afterbegin', issueCardHTML(item));
+  const newCard = document.getElementById('issue-'+item.id);
+  if(newCard) newCard.classList.add('issue-card-new');
+  document.getElementById('meetingIssuesCount').textContent = faNum(referralsOf(meetingId).length)+' مورد';
+
+  document.getElementById('qcRaisedBy').value='';
+  document.getElementById('qcIssueText').value='';
+  document.getElementById('qcRaisedBy').focus();
+  toast('ثبت شد — آماده برای نفر بعدی', 'success');
 }
 function modalGoBack(){
   const fn = modalBackStack.pop();
@@ -1641,11 +1845,16 @@ function renderFarmanyarPage(host){
   if(farmanyarFilters.department) items = items.filter(r=>r.department===farmanyarFilters.department);
   if(farmanyarFilters.status) items = items.filter(r=>r.status===farmanyarFilters.status);
   if(farmanyarFilters.priority) items = items.filter(r=>r.priority===farmanyarFilters.priority);
+  if(farmanyarFilters.rangeOn){
+    const regDate = r=> (r.history && r.history[0] && r.history[0].date) || '';
+    if(farmanyarFilters.dateFrom) items = items.filter(r=> regDate(r) >= farmanyarFilters.dateFrom);
+    if(farmanyarFilters.dateTo) items = items.filter(r=> regDate(r) <= farmanyarFilters.dateTo);
+  }
   if(searchQuery){ const q=searchQuery.toLowerCase(); items = items.filter(r=> [r.raisedBy,r.issueText,r.department,r.meetingTitle].some(v=>String(v||'').toLowerCase().includes(q))); }
 
   host.innerHTML = `
     <div class="page-head">
-      <div><h1>فرمانیار — پیگیری ارجاعات و هماهنگی با ادارات</h1><p>مسائل مطرح‌شده در جلسات و درخواست‌های هماهنگی بین‌بخشی، از ثبت تا تکمیل</p></div>
+      <div><h1>پیگیری ارجاعات و هماهنگی با ادارات</h1><p>مسائل مطرح‌شده در جلسات و درخواست‌های هماهنگی بین‌بخشی، از ثبت تا تکمیل</p></div>
       <div class="head-actions"><button class="btn primary" onclick="openStandaloneReferralForm()">${icon('plus')} ارجاع مستقل جدید</button></div>
     </div>
     <div class="grid cols-4">
@@ -1667,15 +1876,30 @@ function renderFarmanyarPage(host){
         <button class="pill ${!farmanyarFilters.priority?'active':''}" onclick="setFarmanyarFilter('priority',null)">همه</button>
         ${['بالا','متوسط','پایین'].map(s=>`<button class="pill ${farmanyarFilters.priority===s?'active':''}" onclick="setFarmanyarFilter('priority','${s}')">${s}</button>`).join('')}
       </div>
+      <div class="filter-group daterange-group">
+        <span class="filter-label">تاریخ ثبت:</span>
+        <button class="pill ${farmanyarFilters.rangeOn?'active':''}" onclick="toggleFarmanyarRangeUI()">
+          ${farmanyarFilters.rangeOn? (fmtDate(farmanyarFilters.dateFrom)+' تا '+fmtDate(farmanyarFilters.dateTo)) : 'انتخاب بازه زمانی'}
+        </button>
+        ${farmanyarFilters.rangeOn?`<button class="pill" onclick="clearFarmanyarRange()">${icon('x')} حذف بازه</button>`:''}
+        ${farmanyarFilters.rangeUIOpen?`
+          <div class="daterange-box">
+            <div class="field"><label>از تاریخ</label>${jalaliPickerHTML('rng_farmanyar_from', farmanyarFilters.dateFrom)}</div>
+            <div class="field"><label>تا تاریخ</label>${jalaliPickerHTML('rng_farmanyar_to', farmanyarFilters.dateTo)}</div>
+            <button class="btn primary sm" onclick="applyFarmanyarRange()">${icon('filter')} اعمال فیلتر</button>
+          </div>
+        `:''}
+      </div>
     </div>
     <div class="card">
       <div class="table-wrap">
         ${items.length? `
         <table>
-          <thead><tr><th>منبع</th><th>مطرح‌کننده</th><th>شرح</th><th>اداره ارجاعی</th><th>اولویت</th><th>مهلت</th><th>وضعیت</th><th></th></tr></thead>
+          <thead><tr><th>تاریخ ثبت</th><th>منبع</th><th>مطرح‌کننده</th><th>شرح</th><th>اداره ارجاعی</th><th>اولویت</th><th>مهلت</th><th>وضعیت</th><th></th></tr></thead>
           <tbody>
             ${items.map(r=>`
               <tr class="clickable-row" onclick="openReferralFromFarmanyar('${r.id}')">
+                <td>${fmtDate(r.history && r.history[0] ? r.history[0].date : '')}</td>
                 <td>${r.sourceType==='meeting'?`<span class="tag">${icon('users')} ${escapeHtml((r.meetingTitle||'').slice(0,22))}</span>`:'<span class="tag">ارجاع مستقل</span>'}</td>
                 <td>${escapeHtml(r.raisedBy)}</td>
                 <td style="max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(r.issueText)}</td>
@@ -1690,6 +1914,18 @@ function renderFarmanyarPage(host){
       </div>
     </div>
   `;
+}
+function toggleFarmanyarRangeUI(){ farmanyarFilters.rangeUIOpen = !farmanyarFilters.rangeUIOpen; renderFarmanyarPage(document.getElementById('contentHost')); }
+function applyFarmanyarRange(){
+  farmanyarFilters.dateFrom = readJalaliPicker('rng_farmanyar_from');
+  farmanyarFilters.dateTo = readJalaliPicker('rng_farmanyar_to');
+  farmanyarFilters.rangeOn = true;
+  farmanyarFilters.rangeUIOpen = false;
+  renderFarmanyarPage(document.getElementById('contentHost'));
+}
+function clearFarmanyarRange(){
+  farmanyarFilters.rangeOn = false; farmanyarFilters.dateFrom = null; farmanyarFilters.dateTo = null;
+  renderFarmanyarPage(document.getElementById('contentHost'));
 }
 function setFarmanyarFilter(key,val){
   farmanyarFilters[key] = (farmanyarFilters[key]===val)?null:val;
@@ -1708,10 +1944,8 @@ function openStandaloneReferralForm(){
     <div class="modal-body" id="issueFields">
       <div class="field"><label>درخواست‌کننده *</label><input type="text" data-key="raisedBy" placeholder="مثلاً: معاونت عمرانی فرمانداری"></div>
       <div class="field"><label>شرح موضوع *</label><textarea data-key="issueText" placeholder="شرح دقیق موضوع هماهنگی..."></textarea></div>
-      <div class="field-row">
-        <div class="field"><label>ارجاع به اداره</label><select data-key="department">${DEPARTMENTS.map(d=>`<option>${d}</option>`).join('')}</select></div>
-        <div class="field"><label>اولویت</label><select data-key="priority"><option>بالا</option><option selected>متوسط</option><option>پایین</option></select></div>
-      </div>
+      <div class="field">${departmentFieldHTML()}</div>
+      <div class="field"><label>اولویت</label><select data-key="priority"><option>بالا</option><option selected>متوسط</option><option>پایین</option></select></div>
       <div class="field"><label>مهلت پیگیری</label>${jalaliPickerHTML('issueDeadline','')}</div>
     </div>
     <div class="modal-foot">
@@ -2098,6 +2332,33 @@ function toggleTheme(){
   saveSettings(); applyTheme();
 }
 
+/* ---------------------- PRINT REPORT ---------------------- */
+function printReport(){
+  if(currentPage!=='dashboard') goTo('dashboard');
+  toast('در حال آماده‌سازی گزارش برای چاپ...', 'info');
+  setTimeout(()=>window.print(), 350);
+}
+
+/* ---------------------- FLOATING QUICK-ADD MENU ---------------------- */
+const FAB_ACTIONS = [
+  {label:'جلسه جدید', icon:'users', onClick:"openCreateModal('meetings')"},
+  {label:'ثبت مصوبه', icon:'check', onClick:"openCreateModal('resolutions')"},
+  {label:'مکاتبه جدید', icon:'mail', onClick:"openCreateModal('correspondence')"},
+  {label:'درخواست شهروند', icon:'chatround', onClick:"openCreateModal('citizenRequests')"},
+  {label:'بازدید میدانی', icon:'pin', onClick:"openCreateModal('visits')"},
+  {label:'ارجاع مستقل (فرمانیار)', icon:'ticket', onClick:"openStandaloneReferralForm()"},
+];
+function buildFabMenu(){
+  const menu = document.getElementById('fabMenu');
+  menu.innerHTML = FAB_ACTIONS.map(a=>`<button onclick="closeFabMenu(); ${a.onClick}">${icon(a.icon)}${a.label}</button>`).join('');
+}
+function closeFabMenu(){ document.getElementById('fabMenu').classList.remove('open'); }
+document.getElementById('fabBtn').addEventListener('click', (e)=>{
+  e.stopPropagation();
+  document.getElementById('fabMenu').classList.toggle('open');
+});
+document.addEventListener('click', ()=> closeFabMenu());
+
 /* ---------------------- MODAL / NOTIF DROPDOWN ---------------------- */
 function openModal(){ document.getElementById('modalOverlay').classList.add('open'); }
 function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); modalBackStack=[]; }
@@ -2164,6 +2425,7 @@ function init(){
   loadSettings();
   applyTheme();
   buildSidebar();
+  buildFabMenu();
   setActiveNav();
   renderPage(currentPage);
   refreshNotifBadges();
