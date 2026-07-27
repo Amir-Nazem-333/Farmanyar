@@ -219,17 +219,26 @@ select.status-select.neutral{background:var(--surface-2); color:var(--text-dim);
 
 .pill{padding:6px 12px; font-size:11.5px; font-weight:700; border-radius:20px; border:1px solid var(--border); background:var(--surface-solid); color:var(--text-dim); cursor:pointer; transition:.15s;}
 .pill.active{background:var(--text); color:var(--bg); border-color:var(--text);}
-.filter-bar{display:flex; flex-wrap:wrap; gap:18px; margin-bottom:16px; align-items:center;}
-.filter-group{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
-.filter-label{font-size:11.5px; font-weight:800; color:var(--text-dim); margin-left:2px;}
+.filter-bar{display:flex; flex-wrap:wrap; gap:14px 18px; margin-bottom:16px; align-items:center;}
+.filter-group{display:flex; align-items:center; gap:6px; flex-wrap:wrap; max-width:100%;}
+.filter-label{font-size:11.5px; font-weight:800; color:var(--text-dim); margin-left:2px; white-space:nowrap;}
+.compact-select{
+  padding:7px 10px; border-radius:20px; border:1px solid var(--border); background:var(--surface-solid); color:var(--text);
+  font-size:11.5px; font-weight:700; font-family:inherit; max-width:170px; cursor:pointer;
+}
 .daterange-group{position:relative;}
 .daterange-box{
   position:absolute; top:36px; right:0; z-index:50; background:var(--surface-solid); border:1px solid var(--border-strong);
   border-radius:14px; padding:14px; box-shadow:var(--shadow-lg); display:flex; flex-direction:column; gap:10px; width:230px;
-  animation:pop .18s var(--ease);
+  max-width:calc(100vw - 60px); animation:pop .18s var(--ease);
+}
+@media(max-width:720px){
+  .filter-bar{gap:10px 12px;}
+  .compact-select{max-width:130px;}
+  .daterange-box{right:auto; left:0;}
 }
 
-.table-wrap{overflow-x:auto; border-radius:var(--radius-md); border:1px solid var(--border);}
+.table-wrap{overflow-x:auto; border-radius:var(--radius-md); border:1px solid var(--border); -webkit-overflow-scrolling:touch;}
 table{width:100%; border-collapse:collapse; font-size:13px; min-width:640px;}
 thead th{text-align:right; padding:12px 14px; background:var(--surface-2); color:var(--text-dim); font-weight:700; font-size:11.5px; white-space:nowrap; position:sticky; top:0;}
 tbody td{padding:12px 14px; border-top:1px solid var(--border); vertical-align:middle;}
@@ -324,8 +333,7 @@ td.actions{display:flex; gap:6px; justify-content:flex-end;}
 .qc-input{padding:11px 13px; border-radius:11px; border:1px solid var(--border); background:var(--surface-solid); color:var(--text); font-size:13px; font-family:inherit; outline:none; transition:.15s; width:100%;}
 .qc-input:focus{border-color:var(--primary-2); box-shadow:0 0 0 3px rgba(47,150,179,.15);}
 textarea.qc-input{resize:vertical; min-height:52px;}
-.qc-row3{display:grid; grid-template-columns:1.3fr 1fr auto; gap:9px; align-items:center;}
-@media(max-width:640px){.qc-row3{grid-template-columns:1fr;}}
+.qc-row3{display:flex; flex-direction:column; gap:9px;}
 .qc-row3 .btn{white-space:nowrap; justify-content:center;}
 
 .toast-stack{position:fixed; bottom:22px; left:22px; z-index:200; display:flex; flex-direction:column; gap:10px;}
@@ -357,6 +365,25 @@ textarea.qc-input{resize:vertical; min-height:52px;}
 .cal-cell.muted{opacity:.35; pointer-events:none;}
 .cal-daynum{font-weight:800; margin-bottom:4px;}
 .cal-evt{background:var(--primary); color:#fff; border-radius:6px; padding:1px 5px; margin-bottom:2px; font-size:9.6px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;}
+.cal-dot-row{display:none; gap:3px; justify-content:center; margin-top:2px; flex-wrap:wrap;}
+.cal-dot{width:5px; height:5px; border-radius:50%; background:var(--primary-2); display:inline-block;}
+.cal-nav{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.cal-nav-label{pointer-events:none; min-width:120px; justify-content:center; font-variant-numeric:tabular-nums;}
+.cal-card{overflow-x:auto;}
+@media(max-width:640px){
+  .cal-card{padding:12px;}
+  .cal-grid{gap:4px;}
+  .cal-cell{min-height:52px; padding:4px 2px; font-size:10px; border-radius:9px;}
+  .cal-daynum{font-size:11px; margin-bottom:2px;}
+  .cal-evt-text{display:none;}
+  .cal-dot-row{display:flex;}
+  .cal-dow{font-size:9.5px;}
+  .cal-nav-label{min-width:96px; font-size:11px;}
+}
+@media(max-width:380px){
+  .cal-cell{min-height:40px;}
+  .cal-daynum{font-size:10px;}
+}
 
 .chat-box{display:flex; flex-direction:column; height:520px;}
 .chat-msgs{flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:12px; padding:6px 4px;}
@@ -510,6 +537,7 @@ const ICONS = {
   arrowBack:'<path d="M19 12H5M11 18l-6-6 6-6"/>',
   building:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 8h1m4 0h1m-6 4h1m4 0h1m-6 4h1m4 0h1M9 21v-3h6v3"/>',
   home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/>',
+  idcard:'<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M6 16c.5-1.5 1.8-2 2-2s1.5.5 2 2"/><path d="M14 9h5M14 13h5"/>',
   inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.4 5h13.2l3.4 7v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
 };
 function icon(name,cls=''){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="${cls}">${ICONS[name]||ICONS.dashboard}</svg>`;}
@@ -693,17 +721,46 @@ function nextReferralStatus(cur){
   if(idx>=0 && idx<REFERRAL_STATUS_FLOW.length-1) return REFERRAL_STATUS_FLOW[idx+1];
   return cur;
 }
-function deptContactInfo(name){
-  const d = (DB.departments||[]).find(x=>x.name===name);
-  if(!d || (!d.headName && !d.phone)) return 'اطلاعات تماس این اداره هنوز در فهرست ادارات ثبت نشده';
-  return (d.headName?('مسئول: '+d.headName):'') + (d.headName && d.phone?' — ':'') + (d.phone?('تلفن: '+d.phone):'');
+function staffOptionsHTML(department, selectedId){
+  const list = (DB.staff||[]).filter(s=>s.department===department);
+  let html = `<option value="">— بدون مسئول مشخص —</option>`;
+  html += list.map(s=>`<option value="${s.id}" ${s.id===selectedId?'selected':''}>${escapeHtml(s.fullName)} — ${escapeHtml(s.title||'کارشناس')}</option>`).join('');
+  return html;
 }
-function departmentFieldHTML(selected){
-  const sel = selected || DEPARTMENTS[0];
-  return `<div class="field"><label>ارجاع به اداره</label>
-    <select data-key="department" onchange="document.getElementById('deptContactHint').textContent = deptContactInfo(this.value)">${DEPARTMENTS.map(d=>`<option ${d===sel?'selected':''}>${d}</option>`).join('')}</select>
-    <div class="form-hint" id="deptContactHint">${escapeHtml(deptContactInfo(sel))}</div>
-  </div>`;
+function assigneeHintText(department, assigneeId){
+  const s = (DB.staff||[]).find(x=>x.id===assigneeId);
+  if(s) return (s.phone? 'تلفن مستقیم '+s.title+': '+s.phone : (s.title||'مسئول انتخاب‌شده')+' — تلفنی ثبت نشده');
+  const cnt = (DB.staff||[]).filter(x=>x.department===department).length;
+  return cnt? faNum(cnt)+' نفر پرسنل برای این اداره ثبت شده — می‌توانید مسئول مشخصی انتخاب کنید' : 'هنوز پرسنلی برای این اداره در «پرسنل ادارات» ثبت نشده';
+}
+function referralPartyFieldsHTML(prefix, selectedDept, selectedAssigneeId){
+  const dept = selectedDept || DEPARTMENTS[0];
+  return `
+  <div class="field-row">
+    <div class="field"><label>ارجاع به اداره</label>
+      <select id="${prefix}_department" onchange="onReferralDeptChange('${prefix}')">${DEPARTMENTS.map(d=>`<option ${d===dept?'selected':''}>${d}</option>`).join('')}</select>
+    </div>
+    <div class="field"><label>مسئول رسیدگی</label>
+      <select id="${prefix}_assignee" onchange="onReferralAssigneeChange('${prefix}')">${staffOptionsHTML(dept, selectedAssigneeId)}</select>
+    </div>
+  </div>
+  <div class="form-hint" id="${prefix}_hint">${escapeHtml(assigneeHintText(dept, selectedAssigneeId))}</div>`;
+}
+function onReferralDeptChange(prefix){
+  const dept = document.getElementById(prefix+'_department').value;
+  document.getElementById(prefix+'_assignee').innerHTML = staffOptionsHTML(dept,'');
+  document.getElementById(prefix+'_hint').textContent = assigneeHintText(dept,'');
+}
+function onReferralAssigneeChange(prefix){
+  const dept = document.getElementById(prefix+'_department').value;
+  const assigneeId = document.getElementById(prefix+'_assignee').value;
+  document.getElementById(prefix+'_hint').textContent = assigneeHintText(dept, assigneeId);
+}
+function readReferralPartyFields(prefix){
+  const department = document.getElementById(prefix+'_department').value;
+  const assigneeId = document.getElementById(prefix+'_assignee').value;
+  const staffObj = (DB.staff||[]).find(s=>s.id===assigneeId);
+  return {department, assigneeId: assigneeId||null, assigneeName: staffObj? staffObj.fullName : ''};
 }
 
 /* ---------------------- DATA STORE ---------------------- */
@@ -767,27 +824,50 @@ function seedData(){
     {id:uid(),type:'قطع برق',location:'منطقه صنعتی',severity:'متوسط',teamsAssigned:'تیم برق منطقه‌ای',status:'تحت کنترل',date:plus(-1),createdAt:ct()},
   ];
 
+  const departments=[
+    {id:uid(),name:'آب و فاضلاب روستایی',address:'میدان امام، ساختمان جهاد کشاورزی، طبقه ۲',notes:'',createdAt:ct()},
+    {id:uid(),name:'آموزش و پرورش',address:'خیابان معلم، اداره آموزش و پرورش',notes:'',createdAt:ct()},
+    {id:uid(),name:'برق منطقه‌ای',address:'بلوار انرژی، اداره برق',notes:'',createdAt:ct()},
+    {id:uid(),name:'راه و شهرسازی',address:'میدان شهرداری، ساختمان راه و شهرسازی',notes:'',createdAt:ct()},
+    {id:uid(),name:'بهداشت و درمان',address:'خیابان بهداری، شبکه بهداشت',notes:'',createdAt:ct()},
+    {id:uid(),name:'جهاد کشاورزی',address:'جاده کشاورزی، جهاد کشاورزی شهرستان',notes:'',createdAt:ct()},
+  ];
+
+  const staff=[
+    {id:uid(),fullName:'مهندس رضا کریمی',department:'آب و فاضلاب روستایی',title:'رئیس اداره',phone:'0913-1110001',email:'karimi@example.gov.ir',createdAt:ct()},
+    {id:uid(),fullName:'مهندس سارا قاسمی',department:'آب و فاضلاب روستایی',title:'معاون فنی',phone:'0913-1110002',email:'ghasemi@example.gov.ir',createdAt:ct()},
+    {id:uid(),fullName:'حسین یعقوبی',department:'آب و فاضلاب روستایی',title:'کارشناس آب روستایی',phone:'0913-1110003',email:'yaghoubi@example.gov.ir',createdAt:ct()},
+    {id:uid(),fullName:'دکتر مریم رستمی',department:'آموزش و پرورش',title:'رئیس اداره',phone:'0913-1220001',email:'rostami@example.gov.ir',createdAt:ct()},
+    {id:uid(),fullName:'مهندس امیر صادقی',department:'برق منطقه‌ای',title:'کارشناس شبکه',phone:'0913-1330001',email:'sadeghi@example.gov.ir',createdAt:ct()},
+    {id:uid(),fullName:'مهندس بهروز نوروزی',department:'راه و شهرسازی',title:'رئیس اداره',phone:'0913-1440001',email:'norouzi@example.gov.ir',createdAt:ct()},
+    {id:uid(),fullName:'دکتر لیلا حیدری',department:'بهداشت و درمان',title:'رئیس شبکه بهداشت',phone:'0913-1550001',email:'heydari@example.gov.ir',createdAt:ct()},
+    {id:uid(),fullName:'مهندس کاوه یوسفی',department:'جهاد کشاورزی',title:'کارشناس آب و خاک',phone:'0913-1660001',email:'yousefi@example.gov.ir',createdAt:ct()},
+  ];
+
   // Farmanyar: issues raised during the weekly staff meeting (plus(-2)), now being tracked and referred
   const oldMeetingId = meetings[3].id;
   const referrals=[
     {id:uid(), sourceType:'meeting', meetingId:oldMeetingId, meetingTitle:meetings[3].title,
-      raisedBy:'دهیار روستای سفیدآب', issueText:'قطعی مکرر آب شرب و کمبود فشار آب در فصل تابستان', department:'آب و فاضلاب روستایی', priority:'بالا', deadline:plus(3), status:'در حال بررسی توسط اداره',
+      raisedByName:'رمضان اکبری', raisedByPhone:'0914-2200011', issueText:'قطعی مکرر آب شرب و کمبود فشار آب در فصل تابستان',
+      department:'آب و فاضلاب روستایی', assigneeId:staff[2].id, assigneeName:staff[2].fullName, priority:'بالا', deadline:plus(3), status:'در حال بررسی توسط اداره',
       history:[
-        {status:'ثبت شده', date:plus(-2), note:'مطرح‌شده در جلسه شورای اداری توسط دهیار روستای سفیدآب'},
-        {status:'ارجاع شده به اداره', date:plus(-2), note:'ارجاع به اداره آب و فاضلاب روستایی جهت بررسی و اقدام'},
+        {status:'ثبت شده', date:plus(-2), note:'مطرح‌شده در جلسه شورای اداری توسط دهیار روستای سفیدآب (رمضان اکبری)'},
+        {status:'ارجاع شده به اداره', date:plus(-2), note:'ارجاع به اداره آب و فاضلاب روستایی — مسئول: '+staff[2].fullName},
         {status:'در حال بررسی توسط اداره', date:plus(-1), note:'کارشناس اداره جهت بازدید میدانی اعزام شد'},
       ], createdAt:ct()},
     {id:uid(), sourceType:'meeting', meetingId:oldMeetingId, meetingTitle:meetings[3].title,
-      raisedBy:'رئیس اداره آموزش و پرورش', issueText:'نیاز فوری به تعمیر سقف مدرسه روستای بالادست پیش از بازگشایی', department:'آموزش و پرورش', priority:'بالا', deadline:plus(1), status:'ارجاع شده به اداره',
+      raisedByName:'دکتر مریم رستمی', raisedByPhone:'0913-1220001', issueText:'نیاز فوری به تعمیر سقف مدرسه روستای بالادست پیش از بازگشایی',
+      department:'آموزش و پرورش', assigneeId:staff[3].id, assigneeName:staff[3].fullName, priority:'بالا', deadline:plus(1), status:'ارجاع شده به اداره',
       history:[
         {status:'ثبت شده', date:plus(-2), note:'مطرح‌شده در جلسه شورای اداری'},
         {status:'ارجاع شده به اداره', date:plus(-2), note:'ارجاع به اداره آموزش و پرورش با دستور پیگیری فوری'},
       ], createdAt:ct()},
     {id:uid(), sourceType:'manual', meetingId:null, meetingTitle:'ارجاع مستقل',
-      raisedBy:'معاونت عمرانی', issueText:'هماهنگی جهت انتقال تیر برق مسیر جاده جدید', department:'برق منطقه‌ای', priority:'متوسط', deadline:plus(6), status:'پاسخ دریافت شد',
+      raisedByName:'معاونت عمرانی فرمانداری', raisedByPhone:'', issueText:'هماهنگی جهت انتقال تیر برق مسیر جاده جدید',
+      department:'برق منطقه‌ای', assigneeId:staff[4].id, assigneeName:staff[4].fullName, priority:'متوسط', deadline:plus(6), status:'پاسخ دریافت شد',
       history:[
         {status:'ثبت شده', date:plus(-5), note:'ثبت درخواست هماهنگی توسط معاونت عمرانی'},
-        {status:'ارجاع شده به اداره', date:plus(-4), note:'ارسال به اداره برق منطقه‌ای'},
+        {status:'ارجاع شده به اداره', date:plus(-4), note:'ارسال به اداره برق منطقه‌ای — مسئول: '+staff[4].fullName},
         {status:'در حال بررسی توسط اداره', date:plus(-2), note:''},
         {status:'پاسخ دریافت شد', date:plus(-1), note:'اداره برق زمان اجرا را دو هفته آینده اعلام کرد'},
       ], createdAt:ct()},
@@ -798,7 +878,7 @@ function seedData(){
   ];
 
   const aiChat=[
-    {role:'bot',text:'سلام، من دستیار هوشمند فرمانداری هستم. می‌توانید درباره جلسات، مصوبات، پروژه‌ها، ارجاعات فرمانیار یا درخواست‌های شهروندی سوال کنید.'}
+    {role:'bot',text:'سلام، من دستیار هوشمند فرمانداری هستم. می‌توانید درباره جلسات، مصوبات، پروژه‌ها، ارجاعات فرمانیار، پرسنل ادارات یا درخواست‌های شهروندی سوال کنید.'}
   ];
 
   const villages=[
@@ -808,16 +888,7 @@ function seedData(){
     {id:uid(),name:'دهستان مرکزی',district:'مرکزی',dehyar:'—',population:8600,mainIssue:'',status:'پایدار',createdAt:ct()},
   ];
 
-  const departments=[
-    {id:uid(),name:'آب و فاضلاب روستایی',headName:'مهندس کریمی',phone:'041-3311xxxx',email:'water@example.gov.ir',notes:'',createdAt:ct()},
-    {id:uid(),name:'آموزش و پرورش',headName:'دکتر رستمی',phone:'041-3322xxxx',email:'education@example.gov.ir',notes:'',createdAt:ct()},
-    {id:uid(),name:'برق منطقه‌ای',headName:'مهندس صادقی',phone:'041-3333xxxx',email:'power@example.gov.ir',notes:'',createdAt:ct()},
-    {id:uid(),name:'راه و شهرسازی',headName:'مهندس نوروزی',phone:'041-3344xxxx',email:'roads@example.gov.ir',notes:'',createdAt:ct()},
-    {id:uid(),name:'بهداشت و درمان',headName:'دکتر حیدری',phone:'041-3355xxxx',email:'health@example.gov.ir',notes:'',createdAt:ct()},
-    {id:uid(),name:'جهاد کشاورزی',headName:'مهندس یوسفی',phone:'041-3366xxxx',email:'agri@example.gov.ir',notes:'',createdAt:ct()},
-  ];
-
-  return {meetings,resolutions,correspondence,projects,visits,citizenRequests,appointments,investments,crises,referrals,notifications,aiChat,villages,departments};
+  return {meetings,resolutions,correspondence,projects,visits,citizenRequests,appointments,investments,crises,referrals,notifications,aiChat,villages,departments,staff};
 }
 
 let DB = null;
@@ -830,6 +901,7 @@ function loadDB(){
     if(!DB.referrals){ DB.referrals=[]; migrated=true; }
     if(!DB.villages){ DB.villages = seedData().villages; migrated=true; }
     if(!DB.departments){ DB.departments = seedData().departments; migrated=true; }
+    if(!DB.staff){ DB.staff = seedData().staff; migrated=true; }
     if(migrated) saveDB();
   }catch(e){ DB = seedData(); saveDB(); }
 }
@@ -965,15 +1037,23 @@ const MODULES = {
       {key:'mainIssue',label:'مهم‌ترین مسئله فعلی',type:'textarea'},
       {key:'status',label:'وضعیت کلی',type:'select',options:['پایدار','نیازمند رسیدگی','بحرانی']},
     ]},
-  departments:{ label:'فهرست ادارات و ارتباطات', icon:'building', single:'اداره', color:'info',
-    columns:[['name','نام اداره'],['headName','مسئول / رئیس اداره'],['phone','تلفن تماس'],['email','ایمیل']],
+  departments:{ label:'فهرست ادارات (اطلاعات کلی)', icon:'building', single:'اداره', color:'info',
+    columns:[['name','نام اداره'],['address','آدرس'],['notes','یادداشت']],
     filterFields:[],
     fields:[
       {key:'name',label:'نام اداره',type:'select',options:DEPARTMENTS,required:true},
-      {key:'headName',label:'نام مسئول / رئیس اداره',type:'text'},
-      {key:'phone',label:'شماره تماس',type:'text'},
-      {key:'email',label:'ایمیل',type:'text'},
+      {key:'address',label:'آدرس',type:'text'},
       {key:'notes',label:'یادداشت',type:'textarea'},
+    ]},
+  staff:{ label:'پرسنل و کارتابل ادارات', icon:'idcard', single:'مسئول', color:'success',
+    columns:[['fullName','نام و نام خانوادگی'],['department','اداره'],['title','عنوان شغلی'],['phone','تلفن مستقیم']],
+    filterFields:['department'],
+    fields:[
+      {key:'fullName',label:'نام و نام خانوادگی',type:'text',required:true},
+      {key:'department',label:'اداره متبوع',type:'select',options:DEPARTMENTS,required:true},
+      {key:'title',label:'عنوان شغلی (مثلاً کارشناس، معاون، رئیس اداره)',type:'text'},
+      {key:'phone',label:'شماره تماس مستقیم',type:'text'},
+      {key:'email',label:'ایمیل',type:'text'},
     ]},
 };
 
@@ -992,7 +1072,11 @@ const NAV = [
     {key:'correspondence', label:'مکاتبات', icon:'mail'},
     {key:'projects', label:'پروژه‌ها', icon:'briefcase'},
     {key:'visits', label:'بازدید میدانی', icon:'pin'},
-    {key:'departments', label:'فهرست ادارات و تماس', icon:'building'},
+  ]},
+  {group:'ادارات و پرسنل', items:[
+    {key:'departments', label:'فهرست ادارات', icon:'building'},
+    {key:'staff', label:'پرسنل ادارات', icon:'idcard'},
+    {key:'staffCartable', label:'کارتابل کارمندان', icon:'inbox'},
   ]},
   {group:'امور روستایی و دهستان‌ها', items:[
     {key:'villages', label:'روستاها و دهستان‌ها', icon:'home'},
@@ -1050,6 +1134,7 @@ function renderPage(page){
   if(page==='calendar') return renderCalendarPage(host);
   if(page==='ai') return renderAIPage(host);
   if(page==='farmanyar') return renderFarmanyarPage(host);
+  if(page==='staffCartable') return renderStaffCartablePage(host);
   if(page==='performance') return host.innerHTML = renderPerformance();
   if(page==='notifications') return renderNotificationsPage(host);
   if(page==='settings') return renderSettingsPage(host);
@@ -1476,6 +1561,15 @@ function renderFilterBar(moduleKey){
     ${hasCategoryFilters ? cfg.filterFields.map(fk=>{
       const fieldCfg = cfg.fields.find(f=>f.key===fk);
       if(!fieldCfg || !fieldCfg.options) return '';
+      if(fieldCfg.options.length > 5){
+        return `<div class="filter-group">
+          <span class="filter-label">${fieldCfg.label}:</span>
+          <select class="compact-select" onchange="setModuleFilter('${moduleKey}','${fk}', this.value||null)">
+            <option value="">همه</option>
+            ${fieldCfg.options.map(o=>`<option value="${o}" ${filt[fk]===o?'selected':''}>${o}</option>`).join('')}
+          </select>
+        </div>`;
+      }
       return `<div class="filter-group">
         <span class="filter-label">${fieldCfg.label}:</span>
         <button class="pill ${!filt[fk]?'active':''}" onclick="setModuleFilter('${moduleKey}','${fk}',null)">همه</button>
@@ -1674,22 +1768,23 @@ function renderMeetingDetailModal(meetingId){
           <div class="qc-ic">${icon('ticket')}</div>
           <div>
             <div class="qc-title">ثبت سریع صحبت‌های جلسه</div>
-            <div class="qc-sub">هر بار یک نفر صحبت کرد، مشکلش را همین‌جا بنویسید و «افزودن» بزنید — فرم برای نفر بعدی خودکار آماده می‌شود</div>
+            <div class="qc-sub">هر بار یک نفر صحبت کرد، مشخصات و مشکلش را همین‌جا بنویسید و «افزودن» بزنید — فرم برای نفر بعدی خودکار آماده می‌شود</div>
           </div>
         </div>
         <div class="qc-body">
-          <input id="qcRaisedBy" class="qc-input" type="text" placeholder="این صحبت از طرف کیست؟ (مثلاً: دهیار روستای X)"
-            onkeydown="if(event.key==='Enter'){event.preventDefault(); document.getElementById('qcIssueText').focus();}">
+          <div class="field-row">
+            <input id="qcRaisedByName" class="qc-input" type="text" placeholder="نام و نام خانوادگی گوینده"
+              onkeydown="if(event.key==='Enter'){event.preventDefault(); document.getElementById('qcRaisedByPhone').focus();}">
+            <input id="qcRaisedByPhone" class="qc-input" type="text" placeholder="شماره تماس (اختیاری)"
+              onkeydown="if(event.key==='Enter'){event.preventDefault(); document.getElementById('qcIssueText').focus();}">
+          </div>
           <textarea id="qcIssueText" class="qc-input" placeholder="مشکل یا درخواست ایشان را دقیقاً همین‌جا یادداشت کنید..." rows="2"
             onkeydown="if(event.ctrlKey && event.key==='Enter'){event.preventDefault(); quickCaptureIssue('${meetingId}');}"></textarea>
+          ${referralPartyFieldsHTML('qc', DEPARTMENTS[0], '')}
           <div class="qc-row3">
-            <select id="qcDepartment" class="qc-input" onchange="document.getElementById('qcDeptHint').textContent = deptContactInfo(this.value)">
-              ${DEPARTMENTS.map(d=>`<option>${d}</option>`).join('')}
-            </select>
             <select id="qcPriority" class="qc-input"><option>بالا</option><option selected>متوسط</option><option>پایین</option></select>
-            <button class="btn primary" onclick="quickCaptureIssue('${meetingId}')">${icon('plus')} افزودن و ادامه</button>
+            <button class="btn primary" onclick="quickCaptureIssue('${meetingId}')">${icon('plus')} افزودن به لیست و آماده برای نفر بعدی</button>
           </div>
-          <div class="form-hint" id="qcDeptHint">${escapeHtml(deptContactInfo(DEPARTMENTS[0]))}</div>
         </div>
       </div>
 
@@ -1704,18 +1799,20 @@ function renderMeetingDetailModal(meetingId){
     <div class="modal-foot"><button class="btn ghost" onclick="closeModal()">بستن</button></div>
   `;
   openModal();
-  setTimeout(()=>document.getElementById('qcRaisedBy')?.focus(), 150);
+  setTimeout(()=>document.getElementById('qcRaisedByName')?.focus(), 150);
 }
 function issueCardHTML(iss){
+  const name = iss.raisedByName || iss.raisedBy || 'ناشناس';
   return `
   <div class="issue-card" id="issue-${iss.id}">
     <div class="flex-between">
-      <b>${escapeHtml(iss.raisedBy||'ناشناس')}</b>
+      <div><b>${escapeHtml(name)}</b>${iss.raisedByPhone?` <span class="tag">${icon('clock')} ${escapeHtml(iss.raisedByPhone)}</span>`:''}</div>
       <span class="badge ${statusClass(iss.status)}">${iss.status}</span>
     </div>
     <p>${escapeHtml(iss.issueText)}</p>
     <div class="meta-row">
       <span class="tag">${icon('building')} ${escapeHtml(iss.department)}</span>
+      ${iss.assigneeName?`<span class="tag">${icon('idcard')} ${escapeHtml(iss.assigneeName)}</span>`:''}
       <span class="badge ${priorityColor(iss.priority)}">${iss.priority}</span>
       ${iss.deadline?`<span class="tag">مهلت: ${fmtDate(iss.deadline)}</span>`:'<span class="tag">بدون مهلت</span>'}
       <button class="btn sm ghost" style="margin-inline-start:auto;" onclick="openReferralDetail('${iss.id}')">${icon('eye')} مشاهده روند</button>
@@ -1724,20 +1821,21 @@ function issueCardHTML(iss){
 }
 function quickCaptureIssue(meetingId){
   const m = DB.meetings.find(x=>x.id===meetingId);
-  const raisedBy = document.getElementById('qcRaisedBy').value.trim();
+  const raisedByName = document.getElementById('qcRaisedByName').value.trim();
+  const raisedByPhone = document.getElementById('qcRaisedByPhone').value.trim();
   const issueText = document.getElementById('qcIssueText').value.trim();
-  const department = document.getElementById('qcDepartment').value;
+  const {department, assigneeId, assigneeName} = readReferralPartyFields('qc');
   const priority = document.getElementById('qcPriority').value;
-  if(!raisedBy || !issueText){ toast('نام فرد و شرح مشکل را وارد کنید','danger'); return; }
+  if(!raisedByName || !issueText){ toast('نام فرد و شرح مشکل را وارد کنید','danger'); return; }
   const t = todayISO();
   const deadlineDate = new Date(); deadlineDate.setDate(deadlineDate.getDate()+3);
   const deadline = `${deadlineDate.getFullYear()}-${String(deadlineDate.getMonth()+1).padStart(2,'0')}-${String(deadlineDate.getDate()).padStart(2,'0')}`;
   const item = {
-    id:uid(), sourceType:'meeting', meetingId, meetingTitle:m?m.title:'', raisedBy, issueText, department, priority,
+    id:uid(), sourceType:'meeting', meetingId, meetingTitle:m?m.title:'', raisedByName, raisedByPhone, issueText, department, assigneeId, assigneeName, priority,
     deadline, status:'ارجاع شده به اداره', createdAt:Date.now(),
     history:[
-      {status:'ثبت شده', date:t, note:'مطرح‌شده در جلسه «'+(m?m.title:'')+'»'},
-      {status:'ارجاع شده به اداره', date:t, note:'ارجاع به اداره '+department+' جهت بررسی و اقدام (مهلت پیشنهادی: '+fmtDate(deadline)+')'},
+      {status:'ثبت شده', date:t, note:'مطرح‌شده در جلسه «'+(m?m.title:'')+'» توسط '+raisedByName},
+      {status:'ارجاع شده به اداره', date:t, note:'ارجاع به اداره '+department+(assigneeName?' — مسئول: '+assigneeName:'')+' (مهلت پیشنهادی: '+fmtDate(deadline)+')'},
     ]
   };
   DB.referrals.push(item);
@@ -1751,9 +1849,10 @@ function quickCaptureIssue(meetingId){
   if(newCard) newCard.classList.add('issue-card-new');
   document.getElementById('meetingIssuesCount').textContent = faNum(referralsOf(meetingId).length)+' مورد';
 
-  document.getElementById('qcRaisedBy').value='';
+  document.getElementById('qcRaisedByName').value='';
+  document.getElementById('qcRaisedByPhone').value='';
   document.getElementById('qcIssueText').value='';
-  document.getElementById('qcRaisedBy').focus();
+  document.getElementById('qcRaisedByName').focus();
   toast('ثبت شد — آماده برای نفر بعدی', 'success');
 }
 function modalGoBack(){
@@ -1771,6 +1870,7 @@ function renderReferralDetailModal(refId){
   if(!r) return closeModal();
   const canAdvance = !['تایید و تکمیل شده','رد شده'].includes(r.status);
   const nxt = nextReferralStatus(r.status);
+  const name = r.raisedByName || r.raisedBy || 'ناشناس';
   const box = document.getElementById('modalBox');
   box.className='modal';
   box.innerHTML = `
@@ -1781,10 +1881,14 @@ function renderReferralDetailModal(refId){
     </div>
     <div class="modal-body">
       <div class="card" style="background:var(--surface-2);">
-        <div class="flex-between"><b style="font-size:13px;">${escapeHtml(r.raisedBy)}</b><span class="badge ${statusClass(r.status)}">${r.status}</span></div>
+        <div class="flex-between">
+          <div><b style="font-size:13px;">${escapeHtml(name)}</b>${r.raisedByPhone?` <span class="tag">${escapeHtml(r.raisedByPhone)}</span>`:''}</div>
+          <span class="badge ${statusClass(r.status)}">${r.status}</span>
+        </div>
         <p style="font-size:12.6px; margin-top:6px; color:var(--text-dim); line-height:1.8;">${escapeHtml(r.issueText)}</p>
         <div class="meta-row mt8">
           <span class="tag">${icon('building')} ${escapeHtml(r.department)}</span>
+          ${r.assigneeName?`<span class="tag">${icon('idcard')} ${escapeHtml(r.assigneeName)}</span>`:'<span class="tag">بدون مسئول مشخص</span>'}
           <span class="badge ${priorityColor(r.priority)}">${r.priority}</span>
           ${r.deadline?`<span class="tag">مهلت: ${fmtDate(r.deadline)}</span>`:''}
           <span class="tag">منبع: ${r.sourceType==='meeting'?('جلسه «'+escapeHtml(r.meetingTitle)+'»'):'ارجاع مستقل'}</span>
@@ -1800,6 +1904,13 @@ function renderReferralDetailModal(refId){
           </div>`).join('')}
       </div>
       ${canAdvance?`
+      <div class="divider"></div>
+      <div class="section-title">تغییر مسئول رسیدگی</div>
+      <div class="field"><label>ارجاع به شخص دیگر در همان اداره</label>
+        <select id="refReassign" onchange="reassignReferral('${refId}', this.value)">
+          ${staffOptionsHTML(r.department, r.assigneeId)}
+        </select>
+      </div>
       <div class="divider"></div>
       <div class="section-title">به‌روزرسانی وضعیت</div>
       <div class="field"><label>وضعیت جدید</label>
@@ -1830,6 +1941,19 @@ function advanceReferral(refId){
   renderReferralDetailModal(refId);
   if(currentPage==='farmanyar') renderFarmanyarPage(document.getElementById('contentHost'));
 }
+function reassignReferral(refId, newAssigneeId){
+  const r = DB.referrals.find(x=>x.id===refId);
+  if(!r) return;
+  const staffObj = (DB.staff||[]).find(s=>s.id===newAssigneeId);
+  r.assigneeId = newAssigneeId || null;
+  r.assigneeName = staffObj? staffObj.fullName : '';
+  r.history.push({status:r.status, date:todayISO(), note: staffObj? ('ارجاع به '+staffObj.fullName+' جهت پیگیری') : 'مسئول رسیدگی حذف شد'});
+  saveDB();
+  toast('مسئول رسیدگی به‌روزرسانی شد','success');
+  renderReferralDetailModal(refId);
+  if(currentPage==='farmanyar') renderFarmanyarPage(document.getElementById('contentHost'));
+  if(currentPage==='staffCartable') renderStaffCartablePage(document.getElementById('contentHost'));
+}
 
 /* ---------------------- FARMANYAR GLOBAL PAGE ---------------------- */
 let farmanyarFilters = {};
@@ -1845,12 +1969,16 @@ function renderFarmanyarPage(host){
   if(farmanyarFilters.department) items = items.filter(r=>r.department===farmanyarFilters.department);
   if(farmanyarFilters.status) items = items.filter(r=>r.status===farmanyarFilters.status);
   if(farmanyarFilters.priority) items = items.filter(r=>r.priority===farmanyarFilters.priority);
+  if(farmanyarFilters.assigneeId) items = items.filter(r=>r.assigneeId===farmanyarFilters.assigneeId);
   if(farmanyarFilters.rangeOn){
     const regDate = r=> (r.history && r.history[0] && r.history[0].date) || '';
     if(farmanyarFilters.dateFrom) items = items.filter(r=> regDate(r) >= farmanyarFilters.dateFrom);
     if(farmanyarFilters.dateTo) items = items.filter(r=> regDate(r) <= farmanyarFilters.dateTo);
   }
-  if(searchQuery){ const q=searchQuery.toLowerCase(); items = items.filter(r=> [r.raisedBy,r.issueText,r.department,r.meetingTitle].some(v=>String(v||'').toLowerCase().includes(q))); }
+  if(searchQuery){ const q=searchQuery.toLowerCase(); items = items.filter(r=> [r.raisedByName,r.raisedBy,r.issueText,r.department,r.assigneeName,r.meetingTitle].some(v=>String(v||'').toLowerCase().includes(q))); }
+
+  const usedDepartments = DEPARTMENTS.filter(d=>all.some(r=>r.department===d));
+  const usedStaff = (DB.staff||[]).filter(s=>all.some(r=>r.assigneeId===s.id));
 
   host.innerHTML = `
     <div class="page-head">
@@ -1864,9 +1992,19 @@ function renderFarmanyarPage(host){
       <div class="card stat-card"><div class="stat-icon badge success" style="border-radius:12px;">${icon('check')}</div><div class="stat-value">${faNum(doneRate)}٪</div><div class="stat-label">نرخ تکمیل کلی</div></div>
     </div>
     <div class="filter-bar mt20">
-      <div class="filter-group"><span class="filter-label">اداره:</span>
-        <button class="pill ${!farmanyarFilters.department?'active':''}" onclick="setFarmanyarFilter('department',null)">همه</button>
-        ${DEPARTMENTS.filter(d=>all.some(r=>r.department===d)).map(d=>`<button class="pill ${farmanyarFilters.department===d?'active':''}" onclick="setFarmanyarFilter('department','${d}')">${d}</button>`).join('')}
+      <div class="filter-group">
+        <span class="filter-label">اداره:</span>
+        <select class="compact-select" onchange="setFarmanyarFilter('department', this.value||null)">
+          <option value="">همه ادارات</option>
+          ${usedDepartments.map(d=>`<option value="${d}" ${farmanyarFilters.department===d?'selected':''}>${d}</option>`).join('')}
+        </select>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">مسئول:</span>
+        <select class="compact-select" onchange="setFarmanyarFilter('assigneeId', this.value||null)">
+          <option value="">همه پرسنل</option>
+          ${usedStaff.map(s=>`<option value="${s.id}" ${farmanyarFilters.assigneeId===s.id?'selected':''}>${escapeHtml(s.fullName)}</option>`).join('')}
+        </select>
       </div>
       <div class="filter-group"><span class="filter-label">وضعیت:</span>
         <button class="pill ${!farmanyarFilters.status?'active':''}" onclick="setFarmanyarFilter('status',null)">همه</button>
@@ -1895,25 +2033,43 @@ function renderFarmanyarPage(host){
       <div class="table-wrap">
         ${items.length? `
         <table>
-          <thead><tr><th>تاریخ ثبت</th><th>منبع</th><th>مطرح‌کننده</th><th>شرح</th><th>اداره ارجاعی</th><th>اولویت</th><th>مهلت</th><th>وضعیت</th><th></th></tr></thead>
+          <thead><tr><th>تاریخ ثبت</th><th>منبع</th><th>مطرح‌کننده</th><th>شرح مشکل</th><th>اداره / مسئول</th><th>اولویت</th><th>مهلت</th><th>وضعیت</th><th></th></tr></thead>
           <tbody>
-            ${items.map(r=>`
+            ${items.map(r=>{
+              const name = r.raisedByName || r.raisedBy || 'ناشناس';
+              return `
               <tr class="clickable-row" onclick="openReferralFromFarmanyar('${r.id}')">
                 <td>${fmtDate(r.history && r.history[0] ? r.history[0].date : '')}</td>
-                <td>${r.sourceType==='meeting'?`<span class="tag">${icon('users')} ${escapeHtml((r.meetingTitle||'').slice(0,22))}</span>`:'<span class="tag">ارجاع مستقل</span>'}</td>
-                <td>${escapeHtml(r.raisedBy)}</td>
-                <td style="max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(r.issueText)}</td>
-                <td>${escapeHtml(r.department)}</td>
+                <td>${r.sourceType==='meeting'?`<span class="tag">${icon('users')} ${escapeHtml((r.meetingTitle||'').slice(0,18))}</span>`:'<span class="tag">ارجاع مستقل</span>'}</td>
+                <td>${escapeHtml(name)}${r.raisedByPhone?`<div class="text-dim" style="font-size:10.5px;">${escapeHtml(r.raisedByPhone)}</div>`:''}</td>
+                <td style="max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(r.issueText)}</td>
+                <td>${escapeHtml(r.department)}${r.assigneeName?`<div class="text-dim" style="font-size:10.5px;">${escapeHtml(r.assigneeName)}</div>`:''}</td>
                 <td><span class="badge ${priorityColor(r.priority)}">${r.priority}</span></td>
                 <td>${fmtDate(r.deadline)}</td>
-                <td><span class="badge ${statusClass(r.status)}">${r.status}</span></td>
+                <td onclick="event.stopPropagation()">
+                  <select class="status-select ${statusClass(r.status)}" onchange="quickSetReferralStatus('${r.id}', this.value); this.className='status-select '+statusClass(this.value)">
+                    ${REFERRAL_STATUS_ALL.map(s=>`<option ${s===r.status?'selected':''}>${s}</option>`).join('')}
+                  </select>
+                </td>
                 <td onclick="event.stopPropagation()"><button class="row-icon-btn" onclick="openReferralFromFarmanyar('${r.id}')">${icon('eye')}</button></td>
-              </tr>`).join('')}
+              </tr>`;
+            }).join('')}
           </tbody>
         </table>` : `<div class="empty-state">${icon('ticket')}<br><b>ارجاعی یافت نشد</b>هنوز موردی ثبت نشده یا با فیلتر شما مطابقت ندارد</div>`}
       </div>
     </div>
   `;
+}
+function quickSetReferralStatus(refId, newStatus){
+  const r = DB.referrals.find(x=>x.id===refId);
+  if(!r) return;
+  r.status = newStatus;
+  r.history.push({status:newStatus, date:todayISO(), note:'تغییر سریع وضعیت از جدول پیگیری'});
+  saveDB();
+  toast('وضعیت ارجاع به‌روزرسانی شد','success');
+  refreshNotifBadges();
+  if(currentPage==='cartable') renderCartablePage(document.getElementById('contentHost'));
+  if(currentPage==='staffCartable') renderStaffCartablePage(document.getElementById('contentHost'));
 }
 function toggleFarmanyarRangeUI(){ farmanyarFilters.rangeUIOpen = !farmanyarFilters.rangeUIOpen; renderFarmanyarPage(document.getElementById('contentHost')); }
 function applyFarmanyarRange(){
@@ -1935,6 +2091,106 @@ function openReferralFromFarmanyar(id){
   modalBackStack=[];
   renderReferralDetailModal(id);
 }
+
+/* ---------------------- STAFF CARTABLE (PERSONAL INBOX PER EMPLOYEE) ---------------------- */
+let selectedStaffId = null;
+function renderStaffCartablePage(host){
+  const staffList = sortedByNewest(DB.staff||[]).slice().sort((a,b)=> a.department.localeCompare(b.department,'fa'));
+  if(!staffList.length){
+    host.innerHTML = `
+      <div class="page-head"><div><h1>کارتابل کارمندان</h1><p>هر مسئول اداره می‌تواند کارهای ارجاع‌شده به خودش را همین‌جا ببیند و پاسخ دهد</p></div></div>
+      <div class="empty-state">${icon('idcard')}<br><b>هنوز پرسنلی ثبت نشده</b>ابتدا از بخش «پرسنل ادارات» افراد مسئول را اضافه کنید</div>
+    `;
+    return;
+  }
+  if(selectedStaffId && !staffList.some(s=>s.id===selectedStaffId)) selectedStaffId = null;
+
+  host.innerHTML = `
+    <div class="page-head">
+      <div><h1>کارتابل کارمندان</h1><p>هر مسئول اداره از همین صفحه، کارهای ارجاع‌شده به خودش را می‌بیند و پاسخ می‌دهد</p></div>
+    </div>
+    <div class="card pad-lg">
+      <div class="section-title">شما چه کسی هستید؟</div>
+      <div class="section-sub">این بخش به‌جای ورود جداگانه، امکان انتخاب هویت شما را در همین سامانه فراهم می‌کند</div>
+      <select id="staffPicker" class="qc-input" style="max-width:420px;" onchange="onStaffPick(this.value)">
+        <option value="">— انتخاب کنید —</option>
+        ${staffList.map(s=>`<option value="${s.id}" ${s.id===selectedStaffId?'selected':''}>${escapeHtml(s.department)} — ${escapeHtml(s.fullName)} (${escapeHtml(s.title||'کارشناس')})</option>`).join('')}
+      </select>
+    </div>
+    <div id="staffCartableBody" class="mt20"></div>
+  `;
+  if(selectedStaffId) renderStaffCartableBody();
+}
+function onStaffPick(id){
+  selectedStaffId = id || null;
+  renderStaffCartableBody();
+}
+function renderStaffCartableBody(){
+  const body = document.getElementById('staffCartableBody');
+  if(!body) return;
+  if(!selectedStaffId){ body.innerHTML=''; return; }
+  const staffObj = (DB.staff||[]).find(s=>s.id===selectedStaffId);
+  if(!staffObj){ body.innerHTML=''; return; }
+  const t = todayISO();
+  const mine = sortedByNewest(DB.referrals.filter(r=>r.assigneeId===selectedStaffId));
+  const unassignedInDept = sortedByNewest(DB.referrals.filter(r=> r.department===staffObj.department && !r.assigneeId && !['تایید و تکمیل شده','رد شده'].includes(r.status)));
+  const openMine = mine.filter(r=>!['تایید و تکمیل شده','رد شده'].includes(r.status));
+  const overdueMine = mine.filter(r=>r.deadline && r.deadline<t && !['تایید و تکمیل شده','رد شده'].includes(r.status));
+  const doneMine = mine.filter(r=>r.status==='تایید و تکمیل شده');
+
+  const rowHTML = (r, claimable)=>{
+    const name = r.raisedByName || r.raisedBy || 'ناشناس';
+    return `
+    <div class="issue-card">
+      <div class="flex-between">
+        <div><b>${escapeHtml(name)}</b>${r.raisedByPhone?` <span class="tag">${escapeHtml(r.raisedByPhone)}</span>`:''}</div>
+        <span class="badge ${statusClass(r.status)}">${r.status}</span>
+      </div>
+      <p>${escapeHtml(r.issueText)}</p>
+      <div class="meta-row">
+        <span class="tag">${icon('building')} ${escapeHtml(r.department)}</span>
+        <span class="badge ${priorityColor(r.priority)}">${r.priority}</span>
+        ${r.deadline?`<span class="tag ${r.deadline<t?'':''}" style="${r.deadline<t?'color:var(--danger);':''}">مهلت: ${fmtDate(r.deadline)}</span>`:''}
+        ${claimable?`<button class="btn sm primary" style="margin-inline-start:auto;" onclick="claimReferral('${r.id}')">${icon('idcard')} برعهده گرفتن</button>`
+          :`<button class="btn sm ghost" style="margin-inline-start:auto;" onclick="openReferralFromFarmanyar('${r.id}')">${icon('eye')} مشاهده و پاسخ</button>`}
+      </div>
+    </div>`;
+  };
+
+  body.innerHTML = `
+    <div class="grid cols-4">
+      <div class="card stat-card"><div class="stat-icon badge info" style="border-radius:12px;">${icon('ticket')}</div><div class="stat-value">${faNum(openMine.length)}</div><div class="stat-label">کارهای باز من</div></div>
+      <div class="card stat-card"><div class="stat-icon badge danger" style="border-radius:12px;">${icon('alert')}</div><div class="stat-value">${faNum(overdueMine.length)}</div><div class="stat-label">معوق</div></div>
+      <div class="card stat-card"><div class="stat-icon badge success" style="border-radius:12px;">${icon('check')}</div><div class="stat-value">${faNum(doneMine.length)}</div><div class="stat-label">تکمیل‌شده توسط من</div></div>
+      <div class="card stat-card"><div class="stat-icon badge warning" style="border-radius:12px;">${icon('building')}</div><div class="stat-value">${faNum(unassignedInDept.length)}</div><div class="stat-label">در انتظار پذیرش در اداره</div></div>
+    </div>
+    <div class="card pad-lg mt20">
+      <div class="section-title">کارهای ارجاع‌شده به من</div>
+      <div class="section-sub">${escapeHtml(staffObj.fullName)} — ${escapeHtml(staffObj.title||'')} — ${escapeHtml(staffObj.department)}</div>
+      ${openMine.length? openMine.map(r=>rowHTML(r,false)).join('') : `<div class="empty-state" style="padding:24px;">${icon('check')}<br>در حال حاضر کاری برای شما ثبت نشده</div>`}
+    </div>
+    ${unassignedInDept.length? `
+    <div class="card pad-lg mt20">
+      <div class="section-title">کارهای اداره شما — بدون مسئول مشخص</div>
+      <div class="section-sub">این موارد به اداره شما ارجاع شده ولی هنوز شخص مشخصی مسئول آن نیست؛ می‌توانید برعهده بگیرید</div>
+      ${unassignedInDept.map(r=>rowHTML(r,true)).join('')}
+    </div>` : ''}
+  `;
+}
+function claimReferral(refId){
+  if(!selectedStaffId) return;
+  const staffObj = (DB.staff||[]).find(s=>s.id===selectedStaffId);
+  const r = DB.referrals.find(x=>x.id===refId);
+  if(!r || !staffObj) return;
+  r.assigneeId = staffObj.id;
+  r.assigneeName = staffObj.fullName;
+  r.history.push({status:r.status, date:todayISO(), note: staffObj.fullName+' این مورد را شخصاً برعهده گرفت'});
+  saveDB();
+  toast('این مورد به کارتابل شما اضافه شد','success');
+  renderStaffCartableBody();
+  refreshNotifBadges();
+}
+
 function openStandaloneReferralForm(){
   modalBackStack=[];
   const box = document.getElementById('modalBox');
@@ -1942,9 +2198,12 @@ function openStandaloneReferralForm(){
   box.innerHTML = `
     <div class="modal-head"><h3>ثبت ارجاع مستقل (هماهنگی بین‌بخشی)</h3><button class="modal-close" onclick="closeModal()">${icon('x')}</button></div>
     <div class="modal-body" id="issueFields">
-      <div class="field"><label>درخواست‌کننده *</label><input type="text" data-key="raisedBy" placeholder="مثلاً: معاونت عمرانی فرمانداری"></div>
+      <div class="field-row">
+        <div class="field"><label>نام و نام خانوادگی درخواست‌کننده *</label><input type="text" data-key="raisedByName" placeholder="مثلاً: معاونت عمرانی فرمانداری"></div>
+        <div class="field"><label>شماره تماس</label><input type="text" data-key="raisedByPhone" placeholder="اختیاری"></div>
+      </div>
       <div class="field"><label>شرح موضوع *</label><textarea data-key="issueText" placeholder="شرح دقیق موضوع هماهنگی..."></textarea></div>
-      <div class="field">${departmentFieldHTML()}</div>
+      ${referralPartyFieldsHTML('sa', DEPARTMENTS[0], '')}
       <div class="field"><label>اولویت</label><select data-key="priority"><option>بالا</option><option selected>متوسط</option><option>پایین</option></select></div>
       <div class="field"><label>مهلت پیگیری</label>${jalaliPickerHTML('issueDeadline','')}</div>
     </div>
@@ -1956,19 +2215,20 @@ function openStandaloneReferralForm(){
   openModal();
 }
 function saveStandaloneReferral(){
-  const raisedBy = document.querySelector('#issueFields [data-key="raisedBy"]').value.trim();
+  const raisedByName = document.querySelector('#issueFields [data-key="raisedByName"]').value.trim();
+  const raisedByPhone = document.querySelector('#issueFields [data-key="raisedByPhone"]').value.trim();
   const issueText = document.querySelector('#issueFields [data-key="issueText"]').value.trim();
-  const department = document.querySelector('#issueFields [data-key="department"]').value;
+  const {department, assigneeId, assigneeName} = readReferralPartyFields('sa');
   const priority = document.querySelector('#issueFields [data-key="priority"]').value;
   const deadline = readJalaliPicker('issueDeadline');
-  if(!raisedBy || !issueText){ toast('لطفاً فیلدهای الزامی را تکمیل کنید','danger'); return; }
+  if(!raisedByName || !issueText){ toast('لطفاً فیلدهای الزامی را تکمیل کنید','danger'); return; }
   const t = todayISO();
   DB.referrals.push({
-    id:uid(), sourceType:'manual', meetingId:null, meetingTitle:'ارجاع مستقل', raisedBy, issueText, department, priority, deadline,
+    id:uid(), sourceType:'manual', meetingId:null, meetingTitle:'ارجاع مستقل', raisedByName, raisedByPhone, issueText, department, assigneeId, assigneeName, priority, deadline,
     status:'ارجاع شده به اداره', createdAt:Date.now(),
     history:[
-      {status:'ثبت شده', date:t, note:'ثبت درخواست هماهنگی'},
-      {status:'ارجاع شده به اداره', date:t, note:'ارسال به اداره '+department},
+      {status:'ثبت شده', date:t, note:'ثبت درخواست هماهنگی توسط '+raisedByName},
+      {status:'ارجاع شده به اداره', date:t, note:'ارسال به اداره '+department+(assigneeName?' — مسئول: '+assigneeName:'')},
     ]
   });
   saveDB(); toast('ارجاع با موفقیت ثبت شد','success'); closeModal(); refreshNotifBadges();
@@ -2058,8 +2318,11 @@ function renderCalendarPage(host){
     const all = [...evts,...visitEvts];
     cells += `<div class="cal-cell ${iso===t?'today':''}" onclick="showDayEvents('${iso}')">
       <div class="cal-daynum">${faNum(d)}</div>
-      ${all.slice(0,2).map(e=>`<div class="cal-evt">${escapeHtml(e.title)}</div>`).join('')}
-      ${all.length>2?`<div class="text-dim" style="font-size:9.5px;">+${faNum(all.length-2)} مورد دیگر</div>`:''}
+      <div class="cal-evt-text">
+        ${all.slice(0,2).map(e=>`<div class="cal-evt">${escapeHtml(e.title)}</div>`).join('')}
+        ${all.length>2?`<div class="text-dim" style="font-size:9.5px;">+${faNum(all.length-2)} مورد دیگر</div>`:''}
+      </div>
+      ${all.length?`<div class="cal-dot-row">${all.slice(0,4).map(()=>`<span class="cal-dot"></span>`).join('')}</div>`:''}
     </div>`;
   }
 
@@ -2067,14 +2330,16 @@ function renderCalendarPage(host){
     <div class="page-head">
       <div><h1>تقویم هوشمند (شمسی)</h1><p>مشاهده و مدیریت جلسات، بازدیدها و رویدادهای رسمی بر اساس تقویم رسمی کشور</p></div>
       <div class="head-actions">
-        <button class="btn sm" onclick="calNext()">${icon('chevronR')}</button>
-        <button class="btn sm" onclick="calToday()">امروز</button>
-        <div class="btn sm" style="pointer-events:none; min-width:150px; justify-content:center;">${PERSIAN_MONTHS[calJM-1]} ${faNum(calJY)}</div>
-        <button class="btn sm" onclick="calPrev()">${icon('chevronL')}</button>
+        <div class="cal-nav">
+          <button class="btn sm" onclick="calNext()">${icon('chevronR')}</button>
+          <div class="btn sm cal-nav-label">${PERSIAN_MONTHS[calJM-1]} ${faNum(calJY)}</div>
+          <button class="btn sm" onclick="calPrev()">${icon('chevronL')}</button>
+          <button class="btn sm" onclick="calToday()">امروز</button>
+        </div>
         <button class="btn primary" onclick="openCreateModal('meetings')">${icon('plus')} رویداد جدید</button>
       </div>
     </div>
-    <div class="card pad-lg">
+    <div class="card pad-lg cal-card">
       <div class="cal-grid">
         ${PERSIAN_WEEK.map(d=>`<div class="cal-dow">${d}</div>`).join('')}
         ${cells}
@@ -2206,10 +2471,30 @@ function aiRespond(query){
     const n = cartableTotalCount();
     return n? `در حال حاضر ${faNum(n)} مورد در کارتابل شما در انتظار اقدام است. برای مشاهده کامل به بخش «کارتابل من» مراجعه کنید.` : 'کارتابل شما در حال حاضر خالی است — هیچ کاری در انتظار اقدام نیست.';
   }
-  if(q.includes('فرمانیار') || q.includes('ارجاع')){
+  if(q.includes('فرمانیار') || (q.includes('ارجاع') && !q.includes('اداره') )){
     const open = DB.referrals.filter(r=>!['تایید و تکمیل شده','رد شده'].includes(r.status));
     const overdue = DB.referrals.filter(r=>r.deadline<t && !['تایید و تکمیل شده','رد شده'].includes(r.status));
-    return `${faNum(open.length)} ارجاع در حال پیگیری در فرمانیار وجود دارد که از این تعداد ${faNum(overdue.length)} مورد از مهلت مقرر گذشته است.`;
+    return `${faNum(open.length)} ارجاع در حال پیگیری وجود دارد که از این تعداد ${faNum(overdue.length)} مورد از مهلت مقرر گذشته است.`;
+  }
+  if(q.includes('کدام اداره') || (q.includes('اداره') && (q.includes('بیشترین') || q.includes('کارتابل') || q.includes('بار کاری')))){
+    const counts = {};
+    DB.referrals.forEach(r=>{ if(!['تایید و تکمیل شده','رد شده'].includes(r.status)) counts[r.department]=(counts[r.department]||0)+1; });
+    const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+    if(!sorted.length) return 'در حال حاضر هیچ اداره‌ای ارجاع باز ندارد.';
+    return 'بیشترین بار کاری باز به تفکیک اداره: ' + sorted.slice(0,5).map(([d,c])=>d+' ('+faNum(c)+' مورد)').join('، ') + '.';
+  }
+  if(q.includes('پرسنل') || q.includes('کارمند')){
+    const nameMatch = (DB.staff||[]).find(s=> q.includes(s.fullName.toLowerCase()) );
+    if(nameMatch){
+      const mine = DB.referrals.filter(r=>r.assigneeId===nameMatch.id && !['تایید و تکمیل شده','رد شده'].includes(r.status));
+      return `${nameMatch.fullName} (${nameMatch.title||'کارشناس'} — ${nameMatch.department}) در حال حاضر ${faNum(mine.length)} مورد باز در کارتابل خود دارد.`;
+    }
+    return `${faNum((DB.staff||[]).length)} نفر پرسنل در ${faNum(new Set((DB.staff||[]).map(s=>s.department)).size)} اداره در سامانه ثبت شده‌اند. برای دیدن کارتابل هر شخص از بخش «کارتابل کارمندان» استفاده کنید.`;
+  }
+  if(q.includes('روستا') || q.includes('دهستان') || q.includes('دهیار')){
+    const list = DB.villages||[];
+    const needing = list.filter(v=>v.status==='نیازمند رسیدگی' || v.status==='بحرانی');
+    return needing.length? `${faNum(needing.length)} روستا/دهستان از ${faNum(list.length)} مورد ثبت‌شده نیازمند رسیدگی هستند: ${needing.map(v=>v.name).join('، ')}.` : `همه ${faNum(list.length)} روستا/دهستان ثبت‌شده در وضعیت پایدار قرار دارند.`;
   }
   if(q.includes('شهروند') || q.includes('شکایت')){
     const open = DB.citizenRequests.filter(c=>!['حل شده','رد شده'].includes(c.status));
@@ -2227,7 +2512,7 @@ function aiRespond(query){
     const pendingMeetings = DB.meetings.filter(m=>m.date===t && m.status==='برنامه‌ریزی شده').length;
     return `خلاصه امروز: ${faNum(pendingMeetings)} جلسه باقی‌مانده، ${faNum(DB.visits.filter(v=>v.date===t && v.status==='برنامه‌ریزی شده').length)} بازدید میدانی، و ${faNum(alerts.length)} هشدار نیازمند پیگیری. توصیه می‌شود ابتدا به موارد بحرانی رسیدگی شود.`;
   }
-  return 'می‌توانید درباره جلسات امروز، پروژه‌های در خطر، مصوبات معوق، ارجاعات فرمانیار، درخواست‌های شهروندی، پرونده‌های سرمایه‌گذاری یا وضعیت بحران‌ها سوال کنید.';
+  return 'می‌توانید درباره جلسات امروز، پروژه‌های در خطر، مصوبات معوق، ارجاعات و فرمانیار، بار کاری ادارات، کارتابل پرسنل، وضعیت روستاها، درخواست‌های شهروندی، پرونده‌های سرمایه‌گذاری یا وضعیت بحران‌ها سوال کنید.';
 }
 function renderAIPage(host){
   host.innerHTML = `
@@ -2238,7 +2523,8 @@ function renderAIPage(host){
         <button class="pill" onclick="sendAIQuick('خلاصه امروز چیست؟')">خلاصه امروز</button>
         <button class="pill" onclick="sendAIQuick('پروژه های در خطر کدامند؟')">پروژه‌های در خطر</button>
         <button class="pill" onclick="sendAIQuick('مصوبات معوق را نشان بده')">مصوبات معوق</button>
-        <button class="pill" onclick="sendAIQuick('وضعیت ارجاعات فرمانیار')">ارجاعات فرمانیار</button>
+        <button class="pill" onclick="sendAIQuick('کدام اداره بیشترین ارجاع را دارد؟')">بار کاری ادارات</button>
+        <button class="pill" onclick="sendAIQuick('وضعیت روستاها چگونه است؟')">وضعیت روستاها</button>
         <button class="pill" onclick="sendAIQuick('وضعیت شکایات شهروندان')">درخواست‌های شهروندی</button>
       </div>
       <div class="chat-input">
